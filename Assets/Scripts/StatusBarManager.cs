@@ -27,12 +27,6 @@ public class StatusBarManager : MonoBehaviour
         IceText.text = "Ice Content: " + ice + "%";
         SugarText.text = "Sugar Content: " + sugar + "%";
         fishyText.text = "Fishiness: " + fishiness+"%";
-        
-        if (ice > maxIce) ice = maxIce;
-
-        if (sugar > maxSugar) sugar = maxSugar;
-        
-        if(fishiness > maxFishy) fishiness = maxFishy;
 
         lerpSpeed = 3f * Time.deltaTime;
         
@@ -49,6 +43,12 @@ public class StatusBarManager : MonoBehaviour
 
     void Update()
     {
+        if (ice > maxIce) ice = maxIce;
+
+        if (sugar > maxSugar) sugar = maxSugar;
+        
+        if(fishiness > maxFishy) fishiness = maxFishy;
+        
         IceText.text = "Ice Content: " + Mathf.RoundToInt(ice) + "%";
         SugarText.text = "Sugar Content: " + Mathf.RoundToInt(sugar) + "%";
         fishyText.text = "Fishiness: " + Mathf.RoundToInt(fishiness)+"%";
@@ -91,6 +91,7 @@ public class StatusBarManager : MonoBehaviour
     public void HealSugar(float healingPoints)
     {
         if (sugar < maxSugar) sugar += healingPoints;
+        
     }
 
     public void HealFishy(float healingPoints)
