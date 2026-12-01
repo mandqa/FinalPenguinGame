@@ -12,6 +12,7 @@ public class MGCameraViews : MonoBehaviour
 
     [SerializeField] FishingMiniGame fmg;
     [SerializeField] IceCube iceGame;
+    [SerializeField] PointerController bushGame;
     [SerializeField] PlayerMovement pm;
 
     private bool isInMinigameView = false;
@@ -40,6 +41,13 @@ public class MGCameraViews : MonoBehaviour
                 activeMG = "Ice";
                 SwitchToMinigameCamera(2);
             }
+            else if (bushTrigger.canInteract)
+            {
+                pm.FreezePlayer();
+                bushGame.StartQTE();
+                activeMG = "Bush";
+                SwitchToMinigameCamera(3);
+            }
         }
 
         if (isInMinigameView)
@@ -51,6 +59,10 @@ public class MGCameraViews : MonoBehaviour
             else if (activeMG == "Ice" && iceGame.endIce)
             {
                 EndMinigame(iceTrigger);
+            }
+            else if (activeMG == "Bush" && bushGame.endBush)
+            {
+                EndMinigame(bushTrigger);
             }
         }
     }

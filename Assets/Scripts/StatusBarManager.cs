@@ -14,25 +14,24 @@ public class StatusBarManager : MonoBehaviour
     public TMP_Text fishyText;
     public Image fishyBar;
 
-    float ice, maxIce = 100;
+    public float ice, maxIce = 100;
 
-    float sugar, maxSugar = 100;
+    public float sugar, maxSugar = 100;
     
-    float fishiness, maxFishy = 100;
+    public float fishiness, maxFishy = 100;
     
     float lerpSpeed;
+
+    [SerializeField] BowlMover bowl;
+    [SerializeField] FishLerp fishLerp;
+
+    [SerializeField] public GameObject statusBarImageVisibility;
 
     private void Start()
     {
         IceText.text = "Ice Content: " + ice + "%";
         SugarText.text = "Sugar Content: " + sugar + "%";
         fishyText.text = "Fishiness: " + fishiness+"%";
-        
-        if (ice > maxIce) ice = maxIce;
-
-        if (sugar > maxSugar) sugar = maxSugar;
-        
-        if(fishiness > maxFishy) fishiness = maxFishy;
 
         lerpSpeed = 3f * Time.deltaTime;
         
@@ -47,8 +46,28 @@ public class StatusBarManager : MonoBehaviour
         fishyBar.fillAmount = Mathf.Lerp(fishyBar.fillAmount, fishiness/maxFishy, lerpSpeed);
     }
 
+    public void ResetBars()
+    {
+        ice = 0f;
+        sugar = 0f;
+        fishiness = 0f;
+        
+        iceBar.fillAmount = 0f;
+        SugarBar.fillAmount = 0f;
+        fishyBar.fillAmount = 0f;
+
+        bowl.ClearContents();
+        fishLerp.ClearFish();
+    }
+
     void Update()
     {
+        if (ice > maxIce) ice = maxIce;
+
+        if (sugar > maxSugar) sugar = maxSugar;
+        
+        if(fishiness > maxFishy) fishiness = maxFishy;
+        
         IceText.text = "Ice Content: " + Mathf.RoundToInt(ice) + "%";
         SugarText.text = "Sugar Content: " + Mathf.RoundToInt(sugar) + "%";
         fishyText.text = "Fishiness: " + Mathf.RoundToInt(fishiness)+"%";
@@ -91,6 +110,7 @@ public class StatusBarManager : MonoBehaviour
     public void HealSugar(float healingPoints)
     {
         if (sugar < maxSugar) sugar += healingPoints;
+        
     }
 
     public void HealFishy(float healingPoints)

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class FishLerp : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class FishLerp : MonoBehaviour
     private Vector3 baseRestPosition;
     private Vector3 restScale;
     private int fishCount;
+    
+    private List<GameObject> spawnedFish = new List<GameObject>();
 
     private void Awake()
     {
@@ -27,10 +30,24 @@ public class FishLerp : MonoBehaviour
         fishCount++;
 
         Image fish = Instantiate(fishTemplate, fishTemplate.transform.parent);
+        spawnedFish.Add(fish.gameObject);
         fish.transform.SetSiblingIndex(fishTemplate.transform.GetSiblingIndex() + fishCount);
 
         Vector3 restPosition = baseRestPosition + new Vector3(spacing * (fishCount - 1), 0f, 0f);
         StartCoroutine(PopAndSettle(fish, restPosition));
+    }
+
+    public void ClearFish()
+    {
+        StopAllCoroutines();
+
+        foreach (GameObject fish in spawnedFish)
+        {
+            Destroy(fish);
+        }
+        
+        spawnedFish.Clear();
+        fishCount = 0;
     }
 
     private IEnumerator PopAndSettle(Image fish, Vector3 restPosition)

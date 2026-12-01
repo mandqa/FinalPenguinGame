@@ -12,8 +12,6 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private string[] RepeatDialogueLines;
     [SerializeField] private float TypeSpeed = 0.0f;
 
-    [SerializeField] GameObject FoodStatusStuff;
-
     [SerializeField] private PlayerMovement playerMovement;
 
     [SerializeField] private Timer timer;
@@ -26,6 +24,12 @@ public class Dialogue : MonoBehaviour
     private bool firstdialogueFinished = false;
 
     private string[] currentDialogueLines;
+
+    [SerializeField] RecipeManager recipe;
+    [SerializeField] private StatusBarManager statusBarManager;
+
+    bool lastResultPassed;
+    
     // Update is called once per frame
     private void Update()
     {
@@ -48,15 +52,29 @@ public class Dialogue : MonoBehaviour
         DialogueText.text = "";
         NextLinePrompt.SetActive(false);
         DialogueBox.SetActive(true);
-        FoodStatusStuff.SetActive(false);
-
-        if (firstdialogueFinished)
+        statusBarManager.statusBarImageVisibility.SetActive(false);
+        
+        
+        //random dialogue system before recipe added
+        /*if (firstdialogueFinished)
         {
             int randomIndex = Random.Range(0, RepeatDialogueLines.Length);
             currentDialogueLines = new string[]
             {
                 RepeatDialogueLines[randomIndex]
             };
+        }
+        else
+        {
+            currentDialogueLines = DialogueLines;
+        }*/
+        
+        //testing recipe dialogue
+        if (firstdialogueFinished)
+        {
+            lastResultPassed = recipe.MeetsRequirements();
+            string resultLine = lastResultPassed ? recipe.PassLine : recipe.FailLine;
+            currentDialogueLines = new string[] { resultLine };
         }
         else
         {
@@ -87,19 +105,40 @@ public class Dialogue : MonoBehaviour
             lineIndex++;
             StartCoroutine(WriteLine());
         }
+        // else
+        // {
+        //     DialogueBox.SetActive(false);
+        //     NextLinePrompt.SetActive(false);
+        //     isInteracting = false;
+        //     playerMovement.UnfreezePlayer();
+        //     firstdialogueFinished = true;
+        //     
+        //     canInteract = true;
+        //
+        //     timer.StartTimer();
+        //     FoodStatusStuff.SetActive(true);
+        //     
+        // }
         else
         {
             DialogueBox.SetActive(false);
             NextLinePrompt.SetActive(false);
             isInteracting = false;
             playerMovement.UnfreezePlayer();
-            firstdialogueFinished = true;
-            
             canInteract = true;
+            statusBarManager.statusBarImageVisibility.SetActive(true);
 
-            timer.StartTimer();
-            FoodStatusStuff.SetActive(true);
-            
+            if (!firstdialogueFinished)
+            {
+                firstdialogueFinished = true;
+                timer.StartTimer();
+            }
+            else if (lastResultPassed)
+            {
+                firstdialogueFinished = false;
+                timer.StopTimer();
+                statusBarManager.ResetBars();
+            }
         }
     }
     private void OnTriggerEnter(Collider collision)
