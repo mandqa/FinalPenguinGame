@@ -74,6 +74,10 @@ public class PointerController : MonoBehaviour
             {
                 endBush = true;
                 bushUI.SetActive(false);
+                if (currentShadow != null)
+                {
+                    Destroy(currentShadow);
+                }
             }
         }
     }

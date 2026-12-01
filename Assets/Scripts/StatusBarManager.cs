@@ -14,13 +14,18 @@ public class StatusBarManager : MonoBehaviour
     public TMP_Text fishyText;
     public Image fishyBar;
 
-    float ice, maxIce = 100;
+    public float ice, maxIce = 100;
 
-    float sugar, maxSugar = 100;
+    public float sugar, maxSugar = 100;
     
-    float fishiness, maxFishy = 100;
+    public float fishiness, maxFishy = 100;
     
     float lerpSpeed;
+
+    [SerializeField] BowlMover bowl;
+    [SerializeField] FishLerp fishLerp;
+
+    [SerializeField] public GameObject statusBarImageVisibility;
 
     private void Start()
     {
@@ -39,6 +44,20 @@ public class StatusBarManager : MonoBehaviour
         iceBar.fillAmount = Mathf.Lerp(iceBar.fillAmount, ice/maxIce, lerpSpeed);
         SugarBar.fillAmount = Mathf.Lerp(SugarBar.fillAmount, sugar/maxSugar, lerpSpeed);
         fishyBar.fillAmount = Mathf.Lerp(fishyBar.fillAmount, fishiness/maxFishy, lerpSpeed);
+    }
+
+    public void ResetBars()
+    {
+        ice = 0f;
+        sugar = 0f;
+        fishiness = 0f;
+        
+        iceBar.fillAmount = 0f;
+        SugarBar.fillAmount = 0f;
+        fishyBar.fillAmount = 0f;
+
+        bowl.ClearContents();
+        fishLerp.ClearFish();
     }
 
     void Update()

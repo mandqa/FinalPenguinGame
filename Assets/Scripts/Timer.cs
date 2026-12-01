@@ -27,6 +27,8 @@ public class Timer : MonoBehaviour
     private float timeRemaining = 60f;
 
     private bool timerRunning = false;
+    
+    [SerializeField] private StatusBarManager statusBarManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -116,6 +118,9 @@ public class Timer : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         
         RespawnPlayer();
+        statusBarManager.ResetBars();
+        statusBarManager.statusBarImageVisibility.SetActive(false);
+        
         if (dialogue != null)
         {
             dialogue.ResetDialogue();
@@ -180,5 +185,12 @@ public class Timer : MonoBehaviour
         Color color = AvalancheOverlay.color;
         color.a = alpha;
         AvalancheOverlay.color = color;
+    }
+
+    public void StopTimer()
+    {
+        timerRunning = false;
+        timeRemaining = 60f;
+        TimerText.gameObject.SetActive(false);
     }
 }

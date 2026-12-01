@@ -27,6 +27,14 @@ public class BowlMover : MonoBehaviour
         StartMove(statusPosition, false);
     }
 
+    public void ClearContents()
+    {
+        for (int i = maskContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(maskContainer.GetChild(i).gameObject);
+        }
+    }
+
     private void StartMove(Transform target, bool physicsOnAtEnd)
     {
         if (moveRoutine != null)
