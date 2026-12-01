@@ -1,14 +1,29 @@
 using UnityEngine;
 using TMPro;
+using Unity.Cinemachine;
+using UnityEngine.UI;
+using System.Collections;
 
 public class Timer : MonoBehaviour
 {
     [SerializeField] private TMP_Text TimerText;
 
     [SerializeField] private Transform Player;
+    
+    [SerializeField] private Dialogue dialogue;
 
     [SerializeField] private Transform[] SpawnPoints;
+    [SerializeField] private CinemachineImpulseSource impulseSource;
 
+    //avalanche effects
+    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private Image AvalancheOverlay;
+    [SerializeField] private ParticleSystem SnowParticles;
+
+    [SerializeField] private float avalancheDuration = 2.5f;
+    [SerializeField] private float shakeDuration = 2.5f;
+    [SerializeField] private float shakeStrength = 2f;
+    [SerializeField] private float shakeInterval = 0.12f;
     private float timeRemaining = 60f;
 
     private bool timerRunning = false;
@@ -17,6 +32,7 @@ public class Timer : MonoBehaviour
     {
         TimerText.gameObject.SetActive(false); //hides timer when game starts
         UpdateTimerDisplay();
+        SetOverlayAlpha(0f);
     }
 
     // Update is called once per frame
@@ -32,10 +48,9 @@ public class Timer : MonoBehaviour
             timeRemaining = 60f;
             //stops timer from counting down
             timerRunning = false;
-
-            TimerText.gameObject.SetActive(false);
-            
-            RespawnPlayer();
+            //start avalanche instead of instant respawn
+            StartCoroutine(AvalancheSequence());
+            return;
         }
 
         UpdateTimerDisplay();
@@ -43,6 +58,8 @@ public class Timer : MonoBehaviour
 
     public void StartTimer()
     {
+        //prevents timer from resetting if already running
+        if(timerRunning) return;
         timeRemaining = 60f;
         timerRunning = true;
 
@@ -69,5 +86,99 @@ public class Timer : MonoBehaviour
 
         //displays text
         TimerText.text = $"{seconds}";
+    }
+
+    private IEnumerator AvalancheSequence()
+    {
+        playerMovement.FreezePlayer();
+        TimerText.gameObject.SetActive(false);
+        //trigger camera shake
+        if(impulseSource != null && Player != null)
+        {
+            impulseSource.transform.position = Player.position;
+            StartCoroutine(ShakeAvalanche());
+        }
+
+        if (SnowParticles != null)
+            SnowParticles.Play();
+        //gradually cover screen with snow
+        float elapsed = 0f;
+        while (elapsed < avalancheDuration)
+        {
+            elapsed += Time.deltaTime;
+            
+            float alpha = Mathf.Clamp01(elapsed / avalancheDuration);
+            SetOverlayAlpha(alpha);
+            yield return null;
+        }
+
+        SetOverlayAlpha(1f);
+        yield return new WaitForSeconds(0.5f);
+        
+        RespawnPlayer();
+        if (dialogue != null)
+        {
+            dialogue.ResetDialogue();
+        }
+        if (SnowParticles != null)
+        {
+            SnowParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        yield return new WaitForSeconds(0.3f);
+
+        elapsed = 0f;
+        while (elapsed < avalancheDuration)
+        {
+            elapsed += Time.deltaTime;
+            float alpha = 1f-Mathf.Clamp01(elapsed / avalancheDuration);
+            SetOverlayAlpha(alpha);
+            yield return null;
+        }
+
+        SetOverlayAlpha(0f);
+
+        playerMovement.UnfreezePlayer();
+    }
+
+    
+    private IEnumerator ShakeAvalanche()
+    {
+        Camera cam = Camera.main;
+
+        if (cam == null) yield break;
+
+        float elapsed = 0f;
+
+        // keep shaking until the duration ends
+        while (elapsed < shakeDuration)
+        {
+            //pick random horizontal and vertical directions
+            float x = Random.Range(-1f, 1f);
+            float y = Random.Range(-1f, 1f);
+
+            Vector3 randomDirection =
+                (cam.transform.right * x +
+                 cam.transform.up * y).normalized;
+
+            // send a random shake impulse
+            float strength = shakeStrength * Random.Range(0.7f, 1.3f);
+
+            impulseSource.GenerateImpulse(randomDirection * strength);
+
+            // wait before the next shake
+            yield return new WaitForSeconds(shakeInterval);
+
+            elapsed += shakeInterval;
+        }
+    }
+
+    private void SetOverlayAlpha(float alpha)
+    {
+        if (AvalancheOverlay == null)
+            return;
+        Color color = AvalancheOverlay.color;
+        color.a = alpha;
+        AvalancheOverlay.color = color;
     }
 }
