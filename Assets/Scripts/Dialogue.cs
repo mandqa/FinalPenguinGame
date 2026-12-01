@@ -9,6 +9,7 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private TMP_Text DialogueText;
     [SerializeField] private GameObject NextLinePrompt;
     [SerializeField] private string[] DialogueLines;
+    [SerializeField] private string[] RepeatDialogueLines;
     [SerializeField] private float TypeSpeed = 0.0f;
 
     [SerializeField] GameObject FoodStatusStuff;
@@ -22,6 +23,9 @@ public class Dialogue : MonoBehaviour
     private bool isInteracting = false;
     private bool canInteract = false;
 
+    private bool firstdialogueFinished = false;
+
+    private string[] currentDialogueLines;
     // Update is called once per frame
     private void Update()
     {
@@ -45,14 +49,26 @@ public class Dialogue : MonoBehaviour
         NextLinePrompt.SetActive(false);
         DialogueBox.SetActive(true);
         FoodStatusStuff.SetActive(false);
-        
+
+        if (firstdialogueFinished)
+        {
+            int randomIndex = Random.Range(0, RepeatDialogueLines.Length);
+            currentDialogueLines = new string[]
+            {
+                RepeatDialogueLines[randomIndex]
+            };
+        }
+        else
+        {
+            currentDialogueLines = DialogueLines;
+        }
         lineIndex = 0;
         StartCoroutine(WriteLine());
     }
     
     private IEnumerator WriteLine()
     {
-        foreach (char c in DialogueLines[lineIndex])
+        foreach (char c in currentDialogueLines[lineIndex])
         {
             DialogueText.text += c;
             yield return new WaitForSeconds(TypeSpeed);
@@ -63,7 +79,7 @@ public class Dialogue : MonoBehaviour
 
     private void NextLine()
     {
-        if (lineIndex < DialogueLines.Length - 1)
+        if (lineIndex < currentDialogueLines.Length - 1)
         {
             DialogueText.text = "";
             NextLinePrompt.SetActive(false);
@@ -77,6 +93,8 @@ public class Dialogue : MonoBehaviour
             NextLinePrompt.SetActive(false);
             isInteracting = false;
             playerMovement.UnfreezePlayer();
+            firstdialogueFinished = true;
+            
             canInteract = true;
 
             timer.StartTimer();
@@ -105,6 +123,22 @@ public class Dialogue : MonoBehaviour
     void Start()
     {
         
+    }
+
+    public void ResetDialogue()
+    {
+        //original dialogue to play again
+        firstdialogueFinished = false;
+        //reset dialogue progress
+        lineIndex = 0;
+        currentDialogueLines = DialogueLines;
+        //close any dialogue ui
+        DialogueBox.SetActive(false);
+        NextLinePrompt.SetActive(false);
+        InteractPrompt.SetActive(false);
+
+        isInteracting = false;
+        canInteract = false;
     }
     
 }
