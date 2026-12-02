@@ -291,8 +291,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -7.8, y: -76.37843}
-  m_SizeDelta: {x: 48.4698, y: 57.402}
+  m_AnchoredPosition: {x: -7.800001, y: -16.44241}
+  m_SizeDelta: {x: 62.517, y: 117.8392}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &98231661
 MonoBehaviour:
@@ -820,9 +820,6 @@ MonoBehaviour:
   particleParent: {fileID: 428757633}
   minParticles: 3
   maxParticles: 5
-  xSpeedRange: {x: -30, y: 30}
-  ySpeedRange: {x: -30, y: 30}
-  spawnJitter: 26.5
   clicksToBreak: 7
   shrinkDuration: 0.15
   regrowDuration: 3
@@ -1790,6 +1787,7 @@ RectTransform:
   - {fileID: 1491215583}
   - {fileID: 1633016059}
   - {fileID: 2142838211}
+  - {fileID: 977629278}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3733,6 +3731,63 @@ Transform:
   - {fileID: 1270040291}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &977629276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 977629278}
+  - component: {fileID: 977629277}
+  m_Layer: 5
+  m_Name: BerryLayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &977629277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977629276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f894ff21f234af24fa21187397e7fe36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BerrySpawner
+  berryPrefab: {fileID: 4654506355488674376, guid: 11939f1df8f9fc340ac86787b2e8b4a3, type: 3}
+  bushCircle: {fileID: 1911495533}
+  cupInside: {fileID: 1886039808}
+  maskContainer: {fileID: 98231660}
+  popDuration: 0.3
+  holdTime: 1
+  flyDuration: 0.6
+  dropWidth: 0.7
+  dropHeight: 0.8
+--- !u!224 &977629278
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977629276}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 428757633}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000030518, y: 0.0011826}
+  m_SizeDelta: {x: 800, y: 450.83}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &979056135
 GameObject:
   m_ObjectHideFlags: 0
@@ -3748,7 +3803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &979056136
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11177,12 +11232,14 @@ MonoBehaviour:
   redZone: {fileID: 2050781684}
   tempShadow: {fileID: 4557408900580929349, guid: 6d3e5442253ae0e4d9008a125db91cd9, type: 3}
   Canvas: {fileID: 428757633}
-  moveSpeed: 300
+  moveSpeed: 250
   comboCounter: 0
   statusBarManager: {fileID: 330585549}
   bushUI: {fileID: 979056135}
   endBush: 0
   comboText: {fileID: 1496447186}
+  berrySpawner: {fileID: 977629277}
+  whichColor: 
 --- !u!1 &1878993934
 GameObject:
   m_ObjectHideFlags: 0
@@ -11327,6 +11384,8 @@ GameObject:
   - component: {fileID: 1911495530}
   - component: {fileID: 1911495532}
   - component: {fileID: 1911495531}
+  - component: {fileID: 1911495533}
+  - component: {fileID: 1911495534}
   m_Layer: 5
   m_Name: BerryBush
   m_TagString: Untagged
@@ -11350,7 +11409,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 7, y: -26}
+  m_AnchoredPosition: {x: 7, y: -57}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1911495531
@@ -11391,6 +11450,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1911495529}
   m_CullTransparentMesh: 1
+--- !u!58 &1911495533
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911495529}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -2.0711908, y: 2.7129326}
+  m_Radius: 67.19867
+--- !u!114 &1911495534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911495529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f073278c068214ea76511af73365a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BushLerpSize
+  lerpSpeed: 6
+  greenMultiplier: 1.5
+  yellowMultiplier: 1.3
+  redMultiplier: 1.1
+  pointerController: {fileID: 1856864975}
 --- !u!1 &1917105984
 GameObject:
   m_ObjectHideFlags: 0

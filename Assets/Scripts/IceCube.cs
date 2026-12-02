@@ -27,7 +27,7 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
     private int clicks;
     private bool canClick = true;
     private Coroutine scaleRoutine;
-
+    
     private void Awake()
     {
         baseScale = transform.localScale;

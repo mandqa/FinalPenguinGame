@@ -32,6 +32,10 @@ public class PointerController : MonoBehaviour
 
     float startMoveSpeed;
     
+    [SerializeField] private BerrySpawner berrySpawner;
+
+    public string whichColor = "";
+    
     void Start()
     {
         pointerTransform = GetComponent<RectTransform>();
@@ -58,8 +62,7 @@ public class PointerController : MonoBehaviour
     {
         if (endBush != true)
         {
-            pointerTransform.position =
-                Vector3.MoveTowards(pointerTransform.position, targetPosition, moveSpeed * Time.deltaTime);
+            pointerTransform.position = Vector3.MoveTowards(pointerTransform.position, targetPosition, moveSpeed * Time.deltaTime);
 
             if (Vector3.Distance(pointerTransform.position, pointA.position) < 0.1f)
             {
@@ -82,6 +85,14 @@ public class PointerController : MonoBehaviour
         }
     }
 
+    void GainSugar(float sugar, int berries)
+    {
+        bool fits = statusBarManager.sugar < statusBarManager.maxSugar;
+
+        statusBarManager.HealSugar(sugar);
+        berrySpawner.SpawnBerries(berries, fits);
+    }
+
     void ShowTempShadow()
     {
         if (currentShadow != null)
@@ -99,25 +110,28 @@ public class PointerController : MonoBehaviour
         if(RectTransformUtility.RectangleContainsScreenPoint(safeZone, pointerTransform.position, null))
         {
             Debug.Log("Green!");
+            whichColor = "Green";
             if(moveSpeed < 800f)
             {
                 moveSpeed += 100;
             }
             comboCounter++;
-            statusBarManager.HealSugar(3f*comboCounter);
+            GainSugar(5f*comboCounter,3);
             
         }
         else if(RectTransformUtility.RectangleContainsScreenPoint(yellowZone, pointerTransform.position, null))
         {
             Debug.Log("Yellow!");
+            whichColor =  "Yellow";
             comboCounter = 0;
-            statusBarManager.HealSugar(2f);
+            GainSugar(3f,2);
         }
         else if (RectTransformUtility.RectangleContainsScreenPoint(redZone, pointerTransform.position, null))
         {
             Debug.Log("Red!");
+            whichColor = "Red";
             comboCounter = 0;
-            statusBarManager.HealSugar(1f);
+            GainSugar(1f,1);
         }
         else
         {
