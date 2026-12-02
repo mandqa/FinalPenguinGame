@@ -29,6 +29,8 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private StatusBarManager statusBarManager;
 
     bool lastResultPassed;
+
+    [SerializeField] RecipeUI recipeUI;
     
     // Update is called once per frame
     private void Update()
@@ -128,6 +130,16 @@ public class Dialogue : MonoBehaviour
             canInteract = true;
             statusBarManager.statusBarImageVisibility.SetActive(true);
 
+            if (!recipe.MeetsRequirements())
+            {
+                recipeUI.RecipeWindow.SetActive(true);
+            }
+            else
+            {
+                recipeUI.RecipeWindow.SetActive(false);
+            }
+            
+
             if (!firstdialogueFinished)
             {
                 firstdialogueFinished = true;
@@ -138,6 +150,8 @@ public class Dialogue : MonoBehaviour
                 firstdialogueFinished = false;
                 timer.StopTimer();
                 statusBarManager.ResetBars();
+                recipeUI.RecipeButton.SetActive(false);
+                recipeUI.RecipeWindow.SetActive(false);
             }
         }
     }
