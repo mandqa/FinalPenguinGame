@@ -233,6 +233,5 @@ public class Timer : MonoBehaviour
         timerRunning = false;
         timeRemaining = 60f;
         TimerText.gameObject.SetActive(false);
-        timerSliderVisibility.SetActive(false);
     }
 }

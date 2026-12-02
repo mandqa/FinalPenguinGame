@@ -4,7 +4,7 @@ public class BowlZone : MonoBehaviour
 {
     [SerializeField] private Transform maskContainer;
     [SerializeField] private StatusBarManager statusBarManager;
-    [SerializeField] private float icePerParticle = 5f;
+    [SerializeField] private float icePerParticle = 1f;
 
     private void OnTriggerEnter2D(Collider2D other)
     {

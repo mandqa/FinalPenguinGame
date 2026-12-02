@@ -14,16 +14,17 @@ public class BowlMover : MonoBehaviour
     {
         transform.position = statusPosition.position;
         transform.localScale = statusPosition.localScale;
+        SetPhysics(false);
     }
 
     public void MoveToGame()
     {
-        StartMove(gamePosition);
+        StartMove(gamePosition, true);
     }
 
     public void MoveToStatus()
     {
-        StartMove(statusPosition);
+        StartMove(statusPosition, false);
     }
 
     public void ClearContents()
@@ -34,44 +35,42 @@ public class BowlMover : MonoBehaviour
         }
     }
 
-    private void StartMove(Transform target)
+    private void StartMove(Transform target, bool physicsOnAtEnd)
     {
         if (moveRoutine != null)
         {
             StopCoroutine(moveRoutine);
         }
 
-        moveRoutine = StartCoroutine(MoveTo(target));
+        moveRoutine = StartCoroutine(MoveTo(target, physicsOnAtEnd));
     }
 
-    private IEnumerator MoveTo(Transform target)
+    private IEnumerator MoveTo(Transform target, bool physicsOnAtEnd)
     {
         SetPhysics(false);
 
-        Vector3 startPos = transform.position;
-        Vector3 startScale = transform.localScale;
-        float timer = 0f;
+        Vector3 fromPos = transform.position;
+        Vector3 fromScale = transform.localScale;
 
-        while (timer < moveDuration)
+        for (float t = 0f; t < moveDuration; t += Time.deltaTime)
         {
-            timer += Time.deltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, timer / moveDuration);
-            transform.position = Vector3.Lerp(startPos, target.position, t);
-            transform.localScale = Vector3.Lerp(startScale, target.localScale, t);
+            float k = Mathf.SmoothStep(0f, 1f, t / moveDuration);
+            transform.position = Vector3.Lerp(fromPos, target.position, k);
+            transform.localScale = Vector3.Lerp(fromScale, target.localScale, k);
             yield return null;
         }
 
         transform.position = target.position;
         transform.localScale = target.localScale;
-        SetPhysics(true);
+        SetPhysics(physicsOnAtEnd);
         moveRoutine = null;
     }
 
     private void SetPhysics(bool on)
     {
-        foreach (Rigidbody2D body in maskContainer.GetComponentsInChildren<Rigidbody2D>())
+        foreach (Rigidbody2D r in maskContainer.GetComponentsInChildren<Rigidbody2D>())
         {
-            body.simulated = on;
+            r.simulated = on;
         }
     }
 }
