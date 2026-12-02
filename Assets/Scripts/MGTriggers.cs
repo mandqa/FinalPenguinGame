@@ -4,7 +4,11 @@ using TMPro;
 public class MGTriggers : MonoBehaviour
 {
     [SerializeField] GameObject EInteractPrompt;
+    [SerializeField] GameObject instructionPrompt;
+    
     public TMP_Text EInteractText;
+    public TMP_Text InstructionText;
+    
     [SerializeField] public string thisMG;
 
     public bool canInteract;
@@ -15,11 +19,17 @@ public class MGTriggers : MonoBehaviour
         {
             StartMiniGame();
         }
+
+        if (EInteractPrompt.activeInHierarchy)
+        {
+            instructionPrompt.SetActive(false);
+        }
     }
 
     void StartMiniGame()
     {
         EInteractPrompt.SetActive(false);
+        showInstruction();
     }
 
     public void ShowPrompt()
@@ -27,6 +37,23 @@ public class MGTriggers : MonoBehaviour
         if (canInteract)
         {
             EInteractPrompt.SetActive(true);
+        }
+    }
+
+    void showInstruction()
+    {
+        instructionPrompt.SetActive(true);
+        if (thisMG == "Shake Bush")
+        {
+            InstructionText.text = "Press [Space] to Shake Bush\n[Esc] to Exit";
+        }
+        else if (thisMG == "Fish")
+        {
+            InstructionText.text = "Click to Fish\n[Esc] to Exit";
+        }
+        if (thisMG == "Shave Ice")
+        {
+            InstructionText.text = "Click to Mine\n[Esc] to Exit";
         }
     }
 

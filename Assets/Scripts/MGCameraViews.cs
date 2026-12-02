@@ -17,6 +17,7 @@ public class MGCameraViews : MonoBehaviour
 
     private bool isInMinigameView = false;
     private string activeMG = "";
+    private MGTriggers activeTrigger;
 
     void Start()
     {
@@ -32,6 +33,7 @@ public class MGCameraViews : MonoBehaviour
                 pm.FreezePlayer();
                 fmg.StartFishing();
                 activeMG = "Fish";
+                activeTrigger = fishTrigger;
                 SwitchToMinigameCamera(0);
             }
             else if (iceTrigger.canInteract)
@@ -39,6 +41,7 @@ public class MGCameraViews : MonoBehaviour
                 pm.FreezePlayer();
                 iceGame.StartIce();
                 activeMG = "Ice";
+                activeTrigger = iceTrigger;
                 SwitchToMinigameCamera(2);
             }
             else if (bushTrigger.canInteract)
@@ -46,13 +49,19 @@ public class MGCameraViews : MonoBehaviour
                 pm.FreezePlayer();
                 bushGame.StartQTE();
                 activeMG = "Bush";
+                activeTrigger = bushTrigger;
                 SwitchToMinigameCamera(3);
             }
         }
 
         if (isInMinigameView)
         {
-            if (activeMG == "Fish" && fmg.endFishing)
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                ForceEndActive();
+                EndMinigame(activeTrigger);
+            }
+            else if (activeMG == "Fish" && fmg.endFishing)
             {
                 EndMinigame(fishTrigger);
             }
@@ -64,6 +73,34 @@ public class MGCameraViews : MonoBehaviour
             {
                 EndMinigame(bushTrigger);
             }
+        }
+    }
+
+    public void AbortMinigame()
+    {
+        if (!isInMinigameView)
+        {
+            return;
+        }
+
+        ForceEndActive();
+        ResetToPlayerCamera();
+        activeMG = "";
+    }
+
+    void ForceEndActive()
+    {
+        if (activeMG == "Fish")
+        {
+            fmg.ForceEnd();
+        }
+        else if (activeMG == "Ice")
+        {
+            iceGame.ForceEnd();
+        }
+        else if (activeMG == "Bush")
+        {
+            bushGame.ForceEnd();
         }
     }
 

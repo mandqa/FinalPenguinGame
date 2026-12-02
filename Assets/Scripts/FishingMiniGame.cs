@@ -75,7 +75,8 @@ public class FishingMiniGame : MonoBehaviour
         }
 
         Resize();
-        
+
+
     }
 
     public void FinishFishing(bool caughtFish)
@@ -98,6 +99,7 @@ public class FishingMiniGame : MonoBehaviour
     {
         if (endFishing) return;
         
+        Resize();
         Fish();
         Hook();
         ProgressCheck();
@@ -107,11 +109,12 @@ public class FishingMiniGame : MonoBehaviour
     {
         RectTransform hookRect = hookUIImage.rectTransform;
 
-        float ySize = hookRect.rect.height; 
+        float ySize = hookRect.rect.height;
+        float parentScale = hook.parent.lossyScale.y;
+        float distance = Vector3.Distance(topPivot.position, bottomPivot.position);
 
         Vector3 ls = hook.localScale;
-        float distance = Vector3.Distance(topPivot.position, bottomPivot.position);
-        ls.y = (distance / ySize) * hookSize;
+        ls.y = (distance / parentScale / ySize) * hookSize;
         hook.localScale = ls;
     }
 
@@ -131,7 +134,7 @@ public class FishingMiniGame : MonoBehaviour
         float minPosition = hookSize / 2f - 0.04f;
         float maxPosition = 1f - hookSize / 2f + 0.04f;
         
-        hookPosition += hookPullVelocity;
+        hookPosition += hookPullVelocity * Time.deltaTime * 60f;
         
         if (hookPosition >= maxPosition)
         {
@@ -197,6 +200,14 @@ public class FishingMiniGame : MonoBehaviour
         endFishing = true;
         statusBarManager.HealFishy(30);
         fishPopup.Show();
+
+        FishingUI.SetActive(false);
+    }
+    
+    public void ForceEnd()
+    {
+        CancelInvoke();
+        endFishing = true;
 
         FishingUI.SetActive(false);
     }

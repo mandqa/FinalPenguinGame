@@ -4,9 +4,9 @@ public class RecipeManager : MonoBehaviour
 {
     [SerializeField] StatusBarManager statusBarManager;
 
-    [SerializeField] float requiredFishiness = 10f;
-    [SerializeField] float requiredIce = 10f;
-    [SerializeField] float requiredSweetness = 10f;
+    [SerializeField] public float requiredFishiness = 10f;
+    [SerializeField] public float requiredIce = 10f;
+    [SerializeField] public float requiredSweetness = 10f;
     
     [SerializeField] private string passLine = "Delicious!!";
     [SerializeField] private string failLine = "Go try again...ptooh...";
