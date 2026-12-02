@@ -1945,7 +1945,7 @@ MonoBehaviour:
   timer: {fileID: 627986504}
   recipe: {fileID: 408368446}
   statusBarManager: {fileID: 330585549}
-  recipeUI: {fileID: 0}
+  recipeUI: {fileID: 1222864181}
 --- !u!114 &408368445
 MonoBehaviour:
   m_ObjectHideFlags: 0
