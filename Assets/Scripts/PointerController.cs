@@ -29,6 +29,8 @@ public class PointerController : MonoBehaviour
     public bool endBush = false;
 
     public TMP_Text comboText;
+
+    float startMoveSpeed;
     
     void Start()
     {
@@ -39,9 +41,17 @@ public class PointerController : MonoBehaviour
 
     }
 
+    void Awake()
+    {
+        startMoveSpeed = moveSpeed;
+    }
+
     public void StartQTE()
     {
         bushUI.SetActive(true);
+        endBush = false;
+        comboCounter = 0;
+        moveSpeed = startMoveSpeed;
     }
 
     void Update()
@@ -69,16 +79,6 @@ public class PointerController : MonoBehaviour
             }
             
             comboText.text = "Combo: " + comboCounter + "!";
-
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                endBush = true;
-                bushUI.SetActive(false);
-                if (currentShadow != null)
-                {
-                    Destroy(currentShadow);
-                }
-            }
         }
     }
 
@@ -99,9 +99,9 @@ public class PointerController : MonoBehaviour
         if(RectTransformUtility.RectangleContainsScreenPoint(safeZone, pointerTransform.position, null))
         {
             Debug.Log("Green!");
-            if(moveSpeed < 600f)
+            if(moveSpeed < 800f)
             {
-                moveSpeed += 50f;
+                moveSpeed += 100;
             }
             comboCounter++;
             statusBarManager.HealSugar(3f*comboCounter);
@@ -123,6 +123,17 @@ public class PointerController : MonoBehaviour
         {
             Debug.Log("Fail!");
             comboCounter = 0;
+        }
+    }
+    
+    public void ForceEnd()
+    {
+        endBush = true;
+        bushUI.SetActive(false);
+
+        if (currentShadow != null)
+        {
+            Destroy(currentShadow);
         }
     }
 }

@@ -28,11 +28,20 @@ public class Timer : MonoBehaviour
 
     private bool timerRunning = false;
     
+    public Slider TimerSlider;
+    [SerializeField] GameObject timerSliderVisibility;
+    
     [SerializeField] private StatusBarManager statusBarManager;
+    
+    [SerializeField] private MGCameraViews mgViews;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         TimerText.gameObject.SetActive(false); //hides timer when game starts
+        timerSliderVisibility.SetActive(false);
+        TimerSlider.maxValue = timeRemaining;
+        
         UpdateTimerDisplay();
         SetOverlayAlpha(0f);
     }
@@ -44,18 +53,48 @@ public class Timer : MonoBehaviour
             return;
         //subtracts time as game runs
         timeRemaining -= Time.deltaTime;
+        TimerSlider.value = timeRemaining;
         if (timeRemaining <= 0)
         {
             //resets timer back to 60
             timeRemaining = 60f;
             //stops timer from counting down
             timerRunning = false;
+            timerSliderVisibility.SetActive(false);
             //start avalanche instead of instant respawn
             StartCoroutine(AvalancheSequence());
             return;
         }
-
+        
+        FillSliderColor();
         UpdateTimerDisplay();
+    }
+
+    void FillSliderColor()
+    {
+        Color currentColor;
+
+        if (timeRemaining <= 15f)
+        {
+            float t = Mathf.InverseLerp(15f, 0f, timeRemaining);
+            currentColor = Color.Lerp(Color.orange, Color.darkRed, t);
+        }
+        else if (timeRemaining <= 30f)
+        {
+            float t = Mathf.InverseLerp(30f, 15f, timeRemaining);
+            currentColor = Color.Lerp(Color.softYellow, Color.orange, t);
+        }
+        else if (timeRemaining <= 40f)
+        {
+            float t = Mathf.InverseLerp(40f, 30f, timeRemaining);
+            currentColor = Color.Lerp(Color.lightSeaGreen, Color.softYellow, t);
+        }
+        else
+        {
+            currentColor = Color.lightSeaGreen;
+        }
+
+        TimerSlider.fillRect.GetComponent<Image>().color = currentColor;
     }
 
     public void StartTimer()
@@ -66,6 +105,7 @@ public class Timer : MonoBehaviour
         timerRunning = true;
 
         TimerText.gameObject.SetActive(true); //shows
+        timerSliderVisibility.SetActive(true);
         UpdateTimerDisplay();
     }
 
@@ -93,6 +133,7 @@ public class Timer : MonoBehaviour
     private IEnumerator AvalancheSequence()
     {
         playerMovement.FreezePlayer();
+        mgViews.AbortMinigame();
         TimerText.gameObject.SetActive(false);
         //trigger camera shake
         if(impulseSource != null && Player != null)

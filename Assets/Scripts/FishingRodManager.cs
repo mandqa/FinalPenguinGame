@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class FishingRodManager : MonoBehaviour
 {
@@ -16,6 +18,7 @@ public class FishingRodManager : MonoBehaviour
 
     [SerializeField] float minTargetAngle = 0f;
     [SerializeField] float maxTargetAngle = -40f;
+    
 
     void Start()
 
@@ -28,7 +31,7 @@ public class FishingRodManager : MonoBehaviour
         currentAngle = transform.localEulerAngles.z;
         targetAngle = currentAngle;
     }
-
+    
     void Update()
     {
         if (fmg.endFishing) return;
@@ -56,5 +59,6 @@ public class FishingRodManager : MonoBehaviour
 
         previousHookProgress = fmg.hookProgress;
     }
+
 
 }

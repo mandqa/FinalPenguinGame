@@ -14,11 +14,6 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
     [SerializeField] private int minParticles = 3;
     [SerializeField] private int maxParticles = 5;
 
-    [SerializeField] private Vector2 xSpeedRange = new Vector2(-150f, 150f);
-    [SerializeField] private Vector2 ySpeedRange = new Vector2(-150f, -30f);
-
-    [SerializeField] private float spawnJitter = 20f;
-
     [SerializeField] private int clicksToBreak = 10;
     [SerializeField] private float shrinkDuration = 0.15f;
     [SerializeField] private float regrowDuration = 3f;
@@ -26,7 +21,7 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
     [SerializeField, Range(0f, 0.5f)] private float regrowStartScale = 0.1f;
     
     [SerializeField] private BowlMover DaBowl;
-    [SerializeField] private float endDelay = 1.5f;
+    [SerializeField] private float endDelay = 1f;
 
     private Vector3 baseScale;
     private int clicks;
@@ -102,10 +97,7 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
             IceParticle p = Instantiate(particlePrefab, particleParent);
             p.killY = killY;
 
-            Vector2 jitter = Random.insideUnitCircle * spawnJitter;
-            p.GetComponent<RectTransform>().anchoredPosition = localPoint + jitter;
-
-            Vector2 vel = new Vector2(Random.Range(xSpeedRange.x, xSpeedRange.y), Random.Range(ySpeedRange.x, ySpeedRange.y)) * scale;
+            p.GetComponent<RectTransform>().anchoredPosition = localPoint;
         }
     }
 
@@ -161,5 +153,25 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
         clicks = 0;
         canClick = true;
         scaleRoutine = null;
+    }
+    
+    public void ForceEnd()
+    {
+        if (scaleRoutine != null)
+        {
+            StopCoroutine(scaleRoutine);
+            scaleRoutine = null;
+        }
+
+        canClick = false;
+
+        foreach (IceParticle p in particleParent.GetComponentsInChildren<IceParticle>())
+        {
+            Destroy(p.gameObject);
+        }
+
+        endIce = true;
+        DaBowl.MoveToStatus();
+        iceMiniGameUI.SetActive(false);
     }
 }
