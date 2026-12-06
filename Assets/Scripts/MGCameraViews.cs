@@ -119,6 +119,7 @@ public class MGCameraViews : MonoBehaviour
 
         ForceEndActive();
         ResetToPlayerCamera();
+        activeTrigger.HideInstruction();
         activeMG = "";
     }
 

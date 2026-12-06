@@ -1181,6 +1181,8 @@ MonoBehaviour:
   - {fileID: 1290888762}
   - {fileID: 655342421}
   - {fileID: 146964875}
+  respawnPoints:
+  - {fileID: 2020811018}
 --- !u!135 &171304349
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1427,7 +1429,7 @@ MonoBehaviour:
   minigameCam: {fileID: 0}
   hookPowerMultiplier: 1
   hookSizeMultiplier: 1
-  bushSpeedMultiplier: 1
+  bushSpeedMultiplier: 0.8
   iceClicksMultiplier: 1
 --- !u!23 &189607094
 MeshRenderer:
@@ -1655,6 +1657,71 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BowlController
   moveDistance: 150
   moveSpeed: 2
+--- !u!1 &224836082
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 224836083}
+  m_Layer: 0
+  m_Name: ratLevelRespawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &224836083
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224836082}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -32.29, y: 1.99, z: -2.64}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 275877930}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &275877929
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 275877930}
+  m_Layer: 0
+  m_Name: PlayerRespawnPositions
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &275877930
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275877929}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 23.50711, y: 0.7, z: -9.84838}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 224836083}
+  - {fileID: 2020811018}
+  - {fileID: 388035284}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &296131328
 GameObject:
   m_ObjectHideFlags: 0
@@ -2324,6 +2391,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 385561096}
   m_CullTransparentMesh: 1
+--- !u!1 &388035283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 388035284}
+  m_Layer: 0
+  m_Name: bearLevelRespawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &388035284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388035283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 127.7, y: 3.335, z: -1.44}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 275877930}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &408368440
 GameObject:
   m_ObjectHideFlags: 0
@@ -2497,6 +2595,8 @@ MonoBehaviour:
   - {fileID: 807235047}
   - {fileID: 108712539}
   - {fileID: 2073211406}
+  respawnPoints:
+  - {fileID: 224836083}
 --- !u!114 &408368445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3713,6 +3813,7 @@ MonoBehaviour:
   timerSliderVisibility: {fileID: 2142838210}
   statusBarManager: {fileID: 330585549}
   mgViews: {fileID: 330585550}
+  recipeUI: {fileID: 0}
 --- !u!4 &627986505
 Transform:
   m_ObjectHideFlags: 0
@@ -4152,7 +4253,7 @@ MonoBehaviour:
   hookPowerMultiplier: 1
   hookSizeMultiplier: 1
   bushSpeedMultiplier: 1
-  iceClicksMultiplier: 1
+  iceClicksMultiplier: 0.8
 --- !u!23 &752927846
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6113,6 +6214,8 @@ MonoBehaviour:
   - {fileID: 189607093}
   - {fileID: 1902598740}
   - {fileID: 752927845}
+  respawnPoints:
+  - {fileID: 388035284}
 --- !u!135 &1124293446
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6453,6 +6556,8 @@ MonoBehaviour:
   bearRecipe: {fileID: 1124293443}
   bp: {fileID: 421438356}
   requirementText: {fileID: 1556303172}
+  forNPCText: {fileID: 832028070}
+  detailText: {fileID: 2127863842}
   RecipeWindow: {fileID: 1661306244}
   RecipeButton: {fileID: 1496588754}
 --- !u!1 &1240520039
@@ -6750,7 +6855,7 @@ MonoBehaviour:
   canInteract: 0
   minigameCam: {fileID: 0}
   hookPowerMultiplier: 1.5
-  hookSizeMultiplier: 1.3
+  hookSizeMultiplier: 1
   bushSpeedMultiplier: 1
   iceClicksMultiplier: 1
 --- !u!23 &1290888763
@@ -14483,7 +14588,7 @@ MonoBehaviour:
   canInteract: 0
   minigameCam: {fileID: 0}
   hookPowerMultiplier: 1
-  hookSizeMultiplier: 1
+  hookSizeMultiplier: 0.7
   bushSpeedMultiplier: 1
   iceClicksMultiplier: 1
 --- !u!23 &1902598741
@@ -15321,6 +15426,37 @@ Transform:
   m_Children:
   - {fileID: 1136964573}
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2020811017
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2020811018}
+  m_Layer: 0
+  m_Name: sealLevelRespawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2020811018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2020811017}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 50.84, y: 2.04, z: -2.64}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 275877930}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2050781683
 GameObject:
@@ -16753,4 +16889,5 @@ SceneRoots:
   - {fileID: 567053048}
   - {fileID: 343084045}
   - {fileID: 408368443}
+  - {fileID: 275877930}
   - {fileID: 2082466340}

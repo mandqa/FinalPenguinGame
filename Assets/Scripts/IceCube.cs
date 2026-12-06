@@ -172,7 +172,10 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
 
         foreach (IceParticle p in particleParent.GetComponentsInChildren<IceParticle>())
         {
-            Destroy(p.gameObject);
+            if (!p.inCup)
+            {
+                Destroy(p.gameObject);
+            }
         }
 
         endIce = true;

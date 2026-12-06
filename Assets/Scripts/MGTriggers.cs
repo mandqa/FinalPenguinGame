@@ -29,6 +29,7 @@ public class MGTriggers : MonoBehaviour
     public float iceClicksMultiplier = 1f;
 
     bool locked = false;
+    bool playerInside = false;
 
     void Update()
     {
@@ -60,8 +61,28 @@ public class MGTriggers : MonoBehaviour
     public void Lock()
     {
         locked = true;
-        canInteract = false;
-        EInteractPrompt.SetActive(false);
+
+        if (canInteract)
+        {
+            canInteract = false;
+            EInteractPrompt.SetActive(false);
+        }
+    }
+
+    public void unlock()
+    {
+        locked = false;
+        if (playerInside)
+        {
+            EnableInteract();
+        }
+    }
+
+    void EnableInteract()
+    {
+        canInteract = true;
+        EInteractText.text = "Press [E] to " + thisMG;
+        EInteractPrompt.SetActive(true);
     }
 
     void showInstruction()
@@ -83,11 +104,14 @@ public class MGTriggers : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.CompareTag("Player") && !locked)
+        if (collision.CompareTag("Player"))
         {
-            canInteract = true;
-            EInteractText.text = "Press [E] to " + thisMG;
-            EInteractPrompt.SetActive(true);
+            playerInside = true;
+
+            if (!locked)
+            {
+                EnableInteract();
+            }
         }
     }
 
@@ -95,8 +119,18 @@ public class MGTriggers : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            canInteract = false;
-            EInteractPrompt.SetActive(false);
+            playerInside = false;
+
+            if (canInteract)
+            {
+                canInteract = false;
+                EInteractPrompt.SetActive(false);
+            }
         }
+    }
+
+    public void HideInstruction()
+    {
+        instructionPrompt.SetActive(false);
     }
 }

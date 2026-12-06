@@ -36,22 +36,27 @@ public class Dialogue : MonoBehaviour
 
     [SerializeField] MGTriggers[] myTriggers;
     bool cleared = false;
+
+    [SerializeField] Transform[] respawnPoints;
     
     // Update is called once per frame
     private void Update()
     {
-        InteractPrompt.SetActive(canInteract);
-
         if (canInteract && !isInteracting && Input.GetKeyDown(KeyCode.Space))
+        {
             StartDialogue();
+        }
 
         if (isInteracting && NextLinePrompt.activeInHierarchy && Input.GetKeyDown(KeyCode.Space))
+        {
             NextLine();
+        }
     }
 
     private void StartDialogue()
     {
         canInteract = false;
+        InteractPrompt.SetActive(false);
         isInteracting = true;
         
         playerMovement.FreezePlayer();
@@ -59,8 +64,11 @@ public class Dialogue : MonoBehaviour
         DialogueText.text = "";
         NextLinePrompt.SetActive(false);
         DialogueBox.SetActive(true);
-        statusBarManager.statusBarImageVisibility.SetActive(false);
-        
+
+        if (!cleared)
+        {
+            statusBarManager.statusBarImageVisibility.SetActive(false);
+        }
         //testing recipe dialogue
         if (cleared)
         {
@@ -72,6 +80,7 @@ public class Dialogue : MonoBehaviour
 
             if (lastResultPassed)
             {
+                timer.StopTimer();
                 currentDialogueLines = recipe.passLine;
             }
             else
@@ -129,8 +138,15 @@ public class Dialogue : MonoBehaviour
             isInteracting = false;
             playerMovement.UnfreezePlayer();
             canInteract = true;
+            InteractPrompt.SetActive(true);
+            
+            if (cleared)
+            {
+                return;
+            }
+            
             statusBarManager.statusBarImageVisibility.SetActive(true);
-
+            
             if (!recipe.MeetsRequirements())
             {
                 recipeUI.RecipeWindow.SetActive(true);
@@ -139,30 +155,26 @@ public class Dialogue : MonoBehaviour
             {
                 recipeUI.RecipeWindow.SetActive(false);
             }
-
-            if (cleared)
-            {
-                return;
-            }
-
+            
             if (!firstdialogueFinished)
             {
                 firstdialogueFinished = true;
-                timer.StartTimer();
+                timer.StartTimer(respawnPoints);
+                recipeUI.ShowRecipeButton();
+
+                foreach (MGTriggers trigger in myTriggers)
+                {
+                    trigger.unlock();
+                }
             }
             else if (lastResultPassed)
             {
-                timer.StopTimer();
                 statusBarManager.ResetBars();
                 recipeUI.RecipeButton.SetActive(false);
                 recipeUI.RecipeWindow.SetActive(false);
                 boatProgress.ObtainPart();
                 cleared = true;
-
-                foreach (MGTriggers trigger in myTriggers)
-                {
-                    trigger.Lock();
-                }
+                LockTriggers();
             }
         }
     }
@@ -171,6 +183,7 @@ public class Dialogue : MonoBehaviour
         if (collision.CompareTag("Player") && !isInteracting)
         {
             canInteract = true;
+            InteractPrompt.SetActive(true);
         }
     }
 
@@ -179,15 +192,22 @@ public class Dialogue : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             canInteract = false;
+            InteractPrompt.SetActive(false);
         }
 
     }
 
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void LockTriggers()
+    {
+        foreach (MGTriggers trigger in myTriggers)
+        {
+            trigger.Lock();
+        }
+    }
+
     void Start()
     {
-        
+        LockTriggers();
     }
 
     public void ResetDialogue()
@@ -201,9 +221,11 @@ public class Dialogue : MonoBehaviour
         DialogueBox.SetActive(false);
         NextLinePrompt.SetActive(false);
         InteractPrompt.SetActive(false);
+        recipeUI.HideRecipe();
 
         isInteracting = false;
         canInteract = false;
+        LockTriggers();
     }
     
 }
