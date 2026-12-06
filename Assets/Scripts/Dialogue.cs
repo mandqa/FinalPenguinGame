@@ -32,6 +32,9 @@ public class Dialogue : MonoBehaviour
 
     [SerializeField] RecipeUI recipeUI;
     
+    [SerializeField] private BoatProgress boatProgress;
+    private bool partGiven = false;
+    
     // Update is called once per frame
     private void Update()
     {
@@ -152,6 +155,12 @@ public class Dialogue : MonoBehaviour
                 statusBarManager.ResetBars();
                 recipeUI.RecipeButton.SetActive(false);
                 recipeUI.RecipeWindow.SetActive(false);
+
+                if (!partGiven)
+                {
+                    partGiven = true;
+                    boatProgress.ObtainPart();
+                }
             }
         }
     }
@@ -165,10 +174,11 @@ public class Dialogue : MonoBehaviour
 
     private void OnTriggerExit(Collider collision)
     {
-        if(collision.CompareTag("Player"))
-            {
+        if (collision.CompareTag("Player"))
+        {
             canInteract = false;
-            }
+        }
+
     }
 
     

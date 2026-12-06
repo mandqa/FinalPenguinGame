@@ -1,5 +1,8 @@
 using UnityEngine;
 using TMPro;
+using Unity.Cinemachine;
+
+
 
 public class MGTriggers : MonoBehaviour
 {
@@ -12,6 +15,8 @@ public class MGTriggers : MonoBehaviour
     [SerializeField] public string thisMG;
 
     public bool canInteract;
+    
+    public CinemachineCamera minigameCam;
 
     void Update()
     {

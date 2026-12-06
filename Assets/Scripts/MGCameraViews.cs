@@ -4,23 +4,35 @@ using Unity.Cinemachine;
 public class MGCameraViews : MonoBehaviour
 {
     public CinemachineCamera playerCam;
-    public CinemachineCamera[] minigameCams;
-
-    public MGTriggers fishTrigger;
-    public MGTriggers bushTrigger;
-    public MGTriggers iceTrigger;
-
+    //public CinemachineCamera[] minigameCams;
+    
+    //triggers for rat
+    /*public MGTriggers fishTriggerRat;
+    public MGTriggers bushTriggerRat;
+    public MGTriggers iceTriggerRat;
+    //triggers for seal
+    public MGTriggers fishTriggerSeal;
+    public MGTriggers bushTriggerSeal;
+    public MGTriggers iceTriggerSeal;
+    //triggers for polar bear
+    public MGTriggers fishTriggerBear;
+    public MGTriggers bushTriggerBear;
+    public MGTriggers iceTriggerBear;*/
+    
     [SerializeField] FishingMiniGame fmg;
     [SerializeField] IceCube iceGame;
     [SerializeField] PointerController bushGame;
     [SerializeField] PlayerMovement pm;
-
+    
     private bool isInMinigameView = false;
     private string activeMG = "";
+
+    private MGTriggers[] triggers;
     private MGTriggers activeTrigger;
 
     void Start()
     {
+        triggers = FindObjectsByType<MGTriggers>(FindObjectsSortMode.None);
         ResetToPlayerCamera();
     }
 
@@ -28,29 +40,11 @@ public class MGCameraViews : MonoBehaviour
     {
         if (!isInMinigameView && Input.GetKeyDown(KeyCode.E))
         {
-            if (fishTrigger.canInteract)
+            MGTriggers trigger = FindTriggerInRange();
+
+            if (trigger != null)
             {
-                pm.FreezePlayer();
-                fmg.StartFishing();
-                activeMG = "Fish";
-                activeTrigger = fishTrigger;
-                SwitchToMinigameCamera(0);
-            }
-            else if (iceTrigger.canInteract)
-            {
-                pm.FreezePlayer();
-                iceGame.StartIce();
-                activeMG = "Ice";
-                activeTrigger = iceTrigger;
-                SwitchToMinigameCamera(2);
-            }
-            else if (bushTrigger.canInteract)
-            {
-                pm.FreezePlayer();
-                bushGame.StartQTE();
-                activeMG = "Bush";
-                activeTrigger = bushTrigger;
-                SwitchToMinigameCamera(3);
+                StartMinigame(trigger);
             }
         }
 
@@ -59,23 +53,63 @@ public class MGCameraViews : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 ForceEndActive();
-                EndMinigame(activeTrigger);
+                EndMinigame();
             }
             else if (activeMG == "Fish" && fmg.endFishing)
             {
-                EndMinigame(fishTrigger);
+                EndMinigame();
             }
             else if (activeMG == "Ice" && iceGame.endIce)
             {
-                EndMinigame(iceTrigger);
+                EndMinigame();
             }
             else if (activeMG == "Bush" && bushGame.endBush)
             {
-                EndMinigame(bushTrigger);
+                EndMinigame();
             }
         }
     }
 
+    MGTriggers FindTriggerInRange()
+    {
+        foreach (MGTriggers trigger in triggers)
+        {
+            if (trigger.canInteract)
+            {
+                return trigger;
+            }
+        }
+
+        return null;
+    }
+
+    void StartMinigame(MGTriggers trigger)
+    {
+        pm.FreezePlayer();
+        activeTrigger = trigger;
+        activeMG = trigger.thisMG;
+
+        if (activeMG == "Fish")
+        {
+            fmg.StartFishing();
+        }
+        else if (activeMG == "Shave Ice")
+        {
+            iceGame.StartIce();
+        }
+        else if (activeMG == "Shake Bush")
+        {
+            bushGame.StartQTE();
+        }
+
+        if (trigger.minigameCam != null)
+        {
+            trigger.minigameCam.Priority = 20;
+        }
+
+        isInMinigameView = true;
+
+    }
     public void AbortMinigame()
     {
         if (!isInMinigameView)
@@ -94,39 +128,32 @@ public class MGCameraViews : MonoBehaviour
         {
             fmg.ForceEnd();
         }
-        else if (activeMG == "Ice")
+        else if (activeMG == "Shave Ice")
         {
             iceGame.ForceEnd();
         }
-        else if (activeMG == "Bush")
+        else if (activeMG == "Shake Bush")
         {
             bushGame.ForceEnd();
         }
     }
 
-    void EndMinigame(MGTriggers trigger)
+    void EndMinigame()
     {
         ResetToPlayerCamera();
         pm.UnfreezePlayer();
-        trigger.ShowPrompt();
+        activeTrigger.ShowPrompt();
         activeMG = "";
-    }
-
-    void SwitchToMinigameCamera(int camIndex)
-    {
-        if (camIndex < minigameCams.Length)
-        {
-            minigameCams[camIndex].Priority = 20;
-        }
-
-        isInMinigameView = true;
     }
 
     void ResetToPlayerCamera()
     {
-        for (int i = 0; i < minigameCams.Length; i++)
+        foreach (MGTriggers trigger in triggers)
         {
-            minigameCams[i].Priority = 5;
+            if (trigger.minigameCam != null)
+            {
+                trigger.minigameCam.Priority = 5;
+            }
         }
 
         playerCam.Priority = 10;
