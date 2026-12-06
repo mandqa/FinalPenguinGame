@@ -8,11 +8,12 @@ public class RecipeManager : MonoBehaviour
     [SerializeField] public float requiredIce = 10f;
     [SerializeField] public float requiredSweetness = 10f;
     
-    [SerializeField] private string passLine = "Delicious!!";
-    [SerializeField] private string failLine = "Go try again...ptooh...";
-    
-    public string PassLine => passLine;
-    public string FailLine => failLine;
+    //what the NPC says after we give them the correct food
+    [SerializeField] public string[] passLine = { };
+    //what the NPC says if we bring them the incorrect requirement
+    [SerializeField] public string failLine = "Go try again...ptooh...";
+    //what thje NPC says after we're done and stuff
+    [SerializeField] public string[] clearedLines = { "Go talk to my friends East!" };
 
     public bool MeetsRequirements()
     {

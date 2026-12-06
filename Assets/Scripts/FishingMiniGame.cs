@@ -48,15 +48,22 @@ public class FishingMiniGame : MonoBehaviour
     
     [SerializeField] StatusBarManager  statusBarManager;
 
-    /*private void Start()
-    {
-        Resize();
-        
-        StartFishing();
-    }*/
+    float baseHookPower;
+    float baseHookSize;
+    bool baseSaved = false;
 
-    public void StartFishing()
+    public void StartFishing(float powerMultiplier, float sizeMultipler)
     {
+        if (!baseSaved)
+        {
+            baseHookPower = hookPower;
+            baseHookSize = hookSize;
+            baseSaved = true;
+        }
+
+        hookPower = baseHookPower * powerMultiplier;
+        hookSize = baseHookSize * sizeMultipler;
+        
         endFishing = false;
         fishImage.enabled = false;
 
@@ -75,8 +82,6 @@ public class FishingMiniGame : MonoBehaviour
         }
 
         Resize();
-
-
     }
 
     public void FinishFishing(bool caughtFish)

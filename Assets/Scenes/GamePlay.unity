@@ -713,6 +713,10 @@ MonoBehaviour:
   thisMG: Shake Bush
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1.5
+  iceClicksMultiplier: 1
 --- !u!23 &108712540
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1006,6 +1010,10 @@ MonoBehaviour:
   thisMG: Shave Ice
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1.3
 --- !u!23 &146964876
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1115,8 +1123,13 @@ MonoBehaviour:
   requiredFishiness: 90
   requiredIce: 40
   requiredSweetness: 30
-  passLine: nomnomnomnomnom
+  passLine:
+  - nomnomnomnom
+  - zzz....delicious.....
+  - here's your yucky boat part...zzzz....
   failLine: ...Not fishy enough...zzzz....
+  clearedLines:
+  - Go talk to my bear friend up North...zzz....
 --- !u!114 &171304347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1164,6 +1177,10 @@ MonoBehaviour:
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
   boatProgress: {fileID: 421438356}
+  myTriggers:
+  - {fileID: 1290888762}
+  - {fileID: 655342421}
+  - {fileID: 146964875}
 --- !u!135 &171304349
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1408,6 +1425,10 @@ MonoBehaviour:
   thisMG: Fish
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1
 --- !u!23 &189607094
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1570,7 +1591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IceCube
   iceMiniGameUI: {fileID: 524539170}
-  regrowAfterBreak: 0
+  regrowAfterBreak: 1
   endIce: 0
   particlePrefab: {fileID: 6639584300974507118, guid: e81b306ec7084294fb1273ff331c2e7e, type: 3}
   particleParent: {fileID: 428757633}
@@ -1578,7 +1599,7 @@ MonoBehaviour:
   maxParticles: 5
   clicksToBreak: 7
   shrinkDuration: 0.15
-  regrowDuration: 3
+  regrowDuration: 2
   regrowStartScale: 0.2
   DaBowl: {fileID: 1113021086}
   endDelay: 3
@@ -2472,6 +2493,10 @@ MonoBehaviour:
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
   boatProgress: {fileID: 421438356}
+  myTriggers:
+  - {fileID: 807235047}
+  - {fileID: 108712539}
+  - {fileID: 2073211406}
 --- !u!114 &408368445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2502,8 +2527,14 @@ MonoBehaviour:
   requiredFishiness: 10
   requiredIce: 10
   requiredSweetness: 10
-  passLine: Delicious!!! Here's what I promised!
+  passLine:
+  - 'Delicious! '
+  - 'You have a knack for this stuff... '
+  - 'I''ll give you a boat part as promised, but you''ll have to ask my other friends
+    for more.    '
   failLine: Go try again...ptooh...
+  clearedLines:
+  - Go talk to my friends East!
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -3668,7 +3699,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   TimerText: {fileID: 1562943503}
   Player: {fileID: 2010922545}
-  dialogue: {fileID: 408368444}
   SpawnPoints:
   - {fileID: 1240520040}
   impulseSource: {fileID: 1428251583}
@@ -3773,6 +3803,10 @@ MonoBehaviour:
   thisMG: Shake Bush
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1.3
+  iceClicksMultiplier: 1
 --- !u!23 &655342422
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4115,6 +4149,10 @@ MonoBehaviour:
   thisMG: Shave Ice
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1
 --- !u!23 &752927846
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4686,6 +4724,10 @@ MonoBehaviour:
   thisMG: Fish
   canInteract: 0
   minigameCam: {fileID: 339220233}
+  hookPowerMultiplier: 2
+  hookSizeMultiplier: 1.5
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1
 --- !u!135 &807235048
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6008,8 +6050,14 @@ MonoBehaviour:
   requiredFishiness: 100
   requiredIce: 90
   requiredSweetness: 90
-  passLine: I can't believe it...it's perfect!!!!
+  passLine:
+  - This...
+  - This is so delicious!!!!
+  - I can't believe how good you are at this...
+  - Well here's your final boat part.
   failLine: Ugh....I knew you'd disappoint me.
+  clearedLines:
+  - Go find your family!!!
 --- !u!114 &1124293444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6061,6 +6109,10 @@ MonoBehaviour:
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
   boatProgress: {fileID: 421438356}
+  myTriggers:
+  - {fileID: 189607093}
+  - {fileID: 1902598740}
+  - {fileID: 752927845}
 --- !u!135 &1124293446
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6396,7 +6448,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a54d24847827b04489a2d3a4839ab6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeUI
-  recipeManager: {fileID: 408368446}
+  ratRecipe: {fileID: 408368446}
+  sealRecipe: {fileID: 171304346}
+  bearRecipe: {fileID: 1124293443}
+  bp: {fileID: 421438356}
   requirementText: {fileID: 1556303172}
   RecipeWindow: {fileID: 1661306244}
   RecipeButton: {fileID: 1496588754}
@@ -6694,6 +6749,10 @@ MonoBehaviour:
   thisMG: Fish
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1.5
+  hookSizeMultiplier: 1.3
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1
 --- !u!23 &1290888763
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14423,6 +14482,10 @@ MonoBehaviour:
   thisMG: Shake Bush
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1
 --- !u!23 &1902598741
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15394,6 +15457,10 @@ MonoBehaviour:
   thisMG: Shave Ice
   canInteract: 0
   minigameCam: {fileID: 0}
+  hookPowerMultiplier: 1
+  hookSizeMultiplier: 1
+  bushSpeedMultiplier: 1
+  iceClicksMultiplier: 1.5
 --- !u!23 &2073211407
 MeshRenderer:
   m_ObjectHideFlags: 0

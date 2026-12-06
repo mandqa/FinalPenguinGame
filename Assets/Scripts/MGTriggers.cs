@@ -17,6 +17,18 @@ public class MGTriggers : MonoBehaviour
     public bool canInteract;
     
     public CinemachineCamera minigameCam;
+    
+    //fishing difficulty
+    public float hookPowerMultiplier = 1f;
+    public float hookSizeMultiplier = 1f;
+    
+    //bush difficulty
+    public float bushSpeedMultiplier = 1f;
+    
+    //Ice diff
+    public float iceClicksMultiplier = 1f;
+
+    bool locked = false;
 
     void Update()
     {
@@ -44,6 +56,13 @@ public class MGTriggers : MonoBehaviour
             EInteractPrompt.SetActive(true);
         }
     }
+    
+    public void Lock()
+    {
+        locked = true;
+        canInteract = false;
+        EInteractPrompt.SetActive(false);
+    }
 
     void showInstruction()
     {
@@ -64,7 +83,7 @@ public class MGTriggers : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.CompareTag("Player"))
+        if (collision.CompareTag("Player") && !locked)
         {
             canInteract = true;
             EInteractText.text = "Press [E] to " + thisMG;

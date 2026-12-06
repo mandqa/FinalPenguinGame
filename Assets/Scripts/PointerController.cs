@@ -50,12 +50,12 @@ public class PointerController : MonoBehaviour
         startMoveSpeed = moveSpeed;
     }
 
-    public void StartQTE()
+    public void StartQTE(float speedMultiplier)
     {
         bushUI.SetActive(true);
         endBush = false;
         comboCounter = 0;
-        moveSpeed = startMoveSpeed;
+        moveSpeed = startMoveSpeed * speedMultiplier;
     }
 
     void Update()

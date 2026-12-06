@@ -10,7 +10,7 @@ public class Timer : MonoBehaviour
 
     [SerializeField] private Transform Player;
     
-    [SerializeField] private Dialogue dialogue;
+   // [SerializeField] private Dialogue dialogue;
 
     [SerializeField] private Transform[] SpawnPoints;
     [SerializeField] private CinemachineImpulseSource impulseSource;
@@ -162,10 +162,12 @@ public class Timer : MonoBehaviour
         statusBarManager.ResetBars();
         statusBarManager.statusBarImageVisibility.SetActive(false);
         
-        if (dialogue != null)
+        
+        foreach (Dialogue npc in FindObjectsByType<Dialogue>(FindObjectsSortMode.None))
         {
-            dialogue.ResetDialogue();
+            npc.ResetDialogue();
         }
+        
         if (SnowParticles != null)
         {
             SnowParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);

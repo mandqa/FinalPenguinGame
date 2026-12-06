@@ -27,16 +27,21 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
     private int clicks;
     private bool canClick = true;
     private Coroutine scaleRoutine;
+
+    int baseClicksToBreak;
     
     private void Awake()
     {
         baseScale = transform.localScale;
+        baseClicksToBreak = clicksToBreak;
     }
 
-    public void StartIce()
+    public void StartIce(float clicksMultiplier)
     {
         DaBowl.MoveToGame();
         iceMiniGameUI.SetActive(true);
+
+        clicksToBreak = Mathf.Max(1, Mathf.RoundToInt(baseClicksToBreak * clicksMultiplier));
 
         if (scaleRoutine != null)
         {

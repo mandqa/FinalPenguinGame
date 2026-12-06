@@ -33,7 +33,9 @@ public class Dialogue : MonoBehaviour
     [SerializeField] RecipeUI recipeUI;
     
     [SerializeField] private BoatProgress boatProgress;
-    private bool partGiven = false;
+
+    [SerializeField] MGTriggers[] myTriggers;
+    bool cleared = false;
     
     // Update is called once per frame
     private void Update()
@@ -59,27 +61,23 @@ public class Dialogue : MonoBehaviour
         DialogueBox.SetActive(true);
         statusBarManager.statusBarImageVisibility.SetActive(false);
         
-        
-        //random dialogue system before recipe added
-        /*if (firstdialogueFinished)
-        {
-            int randomIndex = Random.Range(0, RepeatDialogueLines.Length);
-            currentDialogueLines = new string[]
-            {
-                RepeatDialogueLines[randomIndex]
-            };
-        }
-        else
-        {
-            currentDialogueLines = DialogueLines;
-        }*/
-        
         //testing recipe dialogue
-        if (firstdialogueFinished)
+        if (cleared)
+        {
+            currentDialogueLines = recipe.clearedLines;
+        }
+        else if (firstdialogueFinished)
         {
             lastResultPassed = recipe.MeetsRequirements();
-            string resultLine = lastResultPassed ? recipe.PassLine : recipe.FailLine;
-            currentDialogueLines = new string[] { resultLine };
+
+            if (lastResultPassed)
+            {
+                currentDialogueLines = recipe.passLine;
+            }
+            else
+            {
+                currentDialogueLines = new string[] { recipe.failLine };
+            }
         }
         else
         {
@@ -141,7 +139,11 @@ public class Dialogue : MonoBehaviour
             {
                 recipeUI.RecipeWindow.SetActive(false);
             }
-            
+
+            if (cleared)
+            {
+                return;
+            }
 
             if (!firstdialogueFinished)
             {
@@ -150,16 +152,16 @@ public class Dialogue : MonoBehaviour
             }
             else if (lastResultPassed)
             {
-                firstdialogueFinished = false;
                 timer.StopTimer();
                 statusBarManager.ResetBars();
                 recipeUI.RecipeButton.SetActive(false);
                 recipeUI.RecipeWindow.SetActive(false);
+                boatProgress.ObtainPart();
+                cleared = true;
 
-                if (!partGiven)
+                foreach (MGTriggers trigger in myTriggers)
                 {
-                    partGiven = true;
-                    boatProgress.ObtainPart();
+                    trigger.Lock();
                 }
             }
         }

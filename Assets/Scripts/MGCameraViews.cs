@@ -91,15 +91,15 @@ public class MGCameraViews : MonoBehaviour
 
         if (activeMG == "Fish")
         {
-            fmg.StartFishing();
+            fmg.StartFishing(trigger.hookPowerMultiplier, trigger.hookSizeMultiplier);
         }
         else if (activeMG == "Shave Ice")
         {
-            iceGame.StartIce();
+            iceGame.StartIce(trigger.iceClicksMultiplier);
         }
         else if (activeMG == "Shake Bush")
         {
-            bushGame.StartQTE();
+            bushGame.StartQTE(trigger.bushSpeedMultiplier);
         }
 
         if (trigger.minigameCam != null)
