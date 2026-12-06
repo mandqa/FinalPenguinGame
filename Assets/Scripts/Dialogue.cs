@@ -38,6 +38,8 @@ public class Dialogue : MonoBehaviour
     bool cleared = false;
 
     [SerializeField] Transform[] respawnPoints;
+
+    bool inLimbo = false;
     
     // Update is called once per frame
     private void Update()
@@ -73,6 +75,11 @@ public class Dialogue : MonoBehaviour
         if (cleared)
         {
             currentDialogueLines = recipe.clearedLines;
+        }
+        else if (inLimbo && recipe.limboDialogue.Length > 0)
+        {
+            int pick = Random.Range(0, recipe.limboDialogue.Length);
+            currentDialogueLines = new string[] { recipe.limboDialogue[pick] };
         }
         else if (firstdialogueFinished)
         {
@@ -159,6 +166,7 @@ public class Dialogue : MonoBehaviour
             if (!firstdialogueFinished)
             {
                 firstdialogueFinished = true;
+                inLimbo = false;
                 timer.StartTimer(respawnPoints);
                 recipeUI.ShowRecipeButton();
 
@@ -212,6 +220,10 @@ public class Dialogue : MonoBehaviour
 
     public void ResetDialogue()
     {
+        if (firstdialogueFinished && !cleared)
+        {
+            inLimbo = true;
+        }
         //original dialogue to play again
         firstdialogueFinished = false;
         //reset dialogue progress

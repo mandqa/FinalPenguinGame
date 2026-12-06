@@ -14,7 +14,8 @@ public class RecipeManager : MonoBehaviour
     [SerializeField] public string failLine = "Go try again...ptooh...";
     //what thje NPC says after we're done and stuff
     [SerializeField] public string[] clearedLines = { "Go talk to my friends East!" };
-
+    //what the NPC says after an avalanche and you haven't cleared them yet
+    [SerializeField] public string[] limboDialogue = { "Go try again!" };
     public bool MeetsRequirements()
     {
         bool fishyEnough = Mathf.RoundToInt(statusBarManager.fishiness) >= requiredFishiness;

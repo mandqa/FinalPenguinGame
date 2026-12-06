@@ -109,7 +109,7 @@ public class PointerController : MonoBehaviour
     {
         if(RectTransformUtility.RectangleContainsScreenPoint(safeZone, pointerTransform.position, null))
         {
-            Debug.Log("Green!");
+            //Debug.Log("Green!");
             whichColor = "Green";
             if(moveSpeed < 800f)
             {
@@ -121,21 +121,21 @@ public class PointerController : MonoBehaviour
         }
         else if(RectTransformUtility.RectangleContainsScreenPoint(yellowZone, pointerTransform.position, null))
         {
-            Debug.Log("Yellow!");
+            //Debug.Log("Yellow!");
             whichColor =  "Yellow";
             comboCounter = 0;
             GainSugar(3f,2);
         }
         else if (RectTransformUtility.RectangleContainsScreenPoint(redZone, pointerTransform.position, null))
         {
-            Debug.Log("Red!");
+            //Debug.Log("Red!");
             whichColor = "Red";
             comboCounter = 0;
             GainSugar(1f,1);
         }
         else
         {
-            Debug.Log("Fail!");
+            //Debug.Log("Fail!");
             comboCounter = 0;
         }
     }

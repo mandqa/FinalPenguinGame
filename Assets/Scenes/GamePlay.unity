@@ -1130,6 +1130,9 @@ MonoBehaviour:
   failLine: ...Not fishy enough...zzzz....
   clearedLines:
   - Go talk to my bear friend up North...zzz....
+  limboDialogue:
+  - Wasn't fast enough it seems....zzzz
+  - zzzz....where's my fish.....
 --- !u!114 &171304347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2635,6 +2638,10 @@ MonoBehaviour:
   failLine: Go try again...ptooh...
   clearedLines:
   - Go talk to my friends East!
+  limboDialogue:
+  - The avalanche really sneaks up on you huh!
+  - Go try again...
+  - Where's my treat buddy.
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -3813,7 +3820,7 @@ MonoBehaviour:
   timerSliderVisibility: {fileID: 2142838210}
   statusBarManager: {fileID: 330585549}
   mgViews: {fileID: 330585550}
-  recipeUI: {fileID: 0}
+  recipeUI: {fileID: 1222864181}
 --- !u!4 &627986505
 Transform:
   m_ObjectHideFlags: 0
@@ -6159,6 +6166,8 @@ MonoBehaviour:
   failLine: Ugh....I knew you'd disappoint me.
   clearedLines:
   - Go find your family!!!
+  limboDialogue:
+  - tsk tsk, I knew you wouldn't be fast enough
 --- !u!114 &1124293444
 MonoBehaviour:
   m_ObjectHideFlags: 0
