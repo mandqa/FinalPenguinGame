@@ -1115,8 +1115,8 @@ MonoBehaviour:
   requiredFishiness: 90
   requiredIce: 40
   requiredSweetness: 30
-  passLine: Delicious!!
-  failLine: Go try again...ptooh...
+  passLine: nomnomnomnomnom
+  failLine: ...Not fishy enough...zzzz....
 --- !u!114 &171304347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1148,20 +1148,22 @@ MonoBehaviour:
   DialogueText: {fileID: 2006495218}
   NextLinePrompt: {fileID: 485362602}
   DialogueLines:
-  - 'Oh, hello there! You''re new around these parts, aren''t you? '
+  - zzzz......
+  - mmm...fish....
+  - zzzz...mmm....iced fish...
+  - mmm...hurry...
+  - gib boat stuff after zzzzz....
   RepeatDialogueLines:
-  - What are you doing here? Get to work!
-  - Hurry Up! I dont have all day!
-  - zZzzZ..
-  - Stop wasting my time.
-  - Shoo please, thanks.
+  - zzzz.....
+  - mmmm.....fish
+  - zzzzz....
   TypeSpeed: 0.02
   playerMovement: {fileID: 2010922542}
   timer: {fileID: 627986504}
   recipe: {fileID: 171304346}
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
-  boatProgress: {fileID: 0}
+  boatProgress: {fileID: 421438356}
 --- !u!135 &171304349
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2109,7 +2111,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 925258395}
+  - {fileID: 1124293442}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &375525706
@@ -2316,7 +2318,7 @@ GameObject:
   - component: {fileID: 408368445}
   - component: {fileID: 408368446}
   m_Layer: 0
-  m_Name: rat
+  m_Name: RatNPC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2410,8 +2412,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 408368440}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.9378505, y: 2.2199993, z: 3.2877836}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.93785095, y: 2.2199993, z: 3.2877846}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2461,7 +2463,6 @@ MonoBehaviour:
   RepeatDialogueLines:
   - What are you doing here? Get to work!
   - Hurry Up! I dont have all day!
-  - zZzzZ..
   - Stop wasting my time.
   - Shoo please, thanks.
   TypeSpeed: 0.02
@@ -2501,7 +2502,7 @@ MonoBehaviour:
   requiredFishiness: 10
   requiredIce: 10
   requiredSweetness: 10
-  passLine: Delicious!!
+  passLine: Delicious!!! Here's what I promised!
   failLine: Go try again...ptooh...
 --- !u!1 &410087039
 GameObject:
@@ -5403,97 +5404,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 177386543}
   m_SourcePrefab: {fileID: 100100000, guid: baa29fd8df1074512b7ebd2f97f5c6cb, type: 3}
---- !u!1 &925258394
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 925258395}
-  - component: {fileID: 925258396}
-  m_Layer: 0
-  m_Name: polar_bear_PNG13_0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &925258395
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 925258394}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.4596863, y: 4.3983297, z: 63.73041}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 343084045}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &925258396
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 925258394}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 66335558599395746, guid: 4983ab329b8ae4954a88005c60c489e6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 6.5, y: 6.88}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &963532285
 GameObject:
   m_ObjectHideFlags: 0
@@ -6046,6 +5956,191 @@ MonoBehaviour:
   statusPosition: {fileID: 296131329}
   maskContainer: {fileID: 98231660}
   moveDuration: 1
+--- !u!1 &1124293441
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1124293442}
+  - component: {fileID: 1124293447}
+  - component: {fileID: 1124293446}
+  - component: {fileID: 1124293445}
+  - component: {fileID: 1124293444}
+  - component: {fileID: 1124293443}
+  m_Layer: 0
+  m_Name: PolarBear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1124293442
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124293441}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.4, y: 4.41, z: 65.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 343084045}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1124293443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124293441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6bc5614e75e2f44b88964b9c29b07f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeManager
+  statusBarManager: {fileID: 330585549}
+  requiredFishiness: 100
+  requiredIce: 90
+  requiredSweetness: 90
+  passLine: I can't believe it...it's perfect!!!!
+  failLine: Ugh....I knew you'd disappoint me.
+--- !u!114 &1124293444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124293441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8271c5f27f84116ab31774f69cd7c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard
+  rotationSpeed: 50
+  rotationAmount: 0.35
+--- !u!114 &1124293445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124293441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 087d8d79438574ba4ba82e2b52776a36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
+  InteractPrompt: {fileID: 451034336}
+  DialogueBox: {fileID: 2081855711}
+  DialogueText: {fileID: 2006495218}
+  NextLinePrompt: {fileID: 485362602}
+  DialogueLines:
+  - Who the heck are you!!!
+  - Oh the little rat sent you?
+  - Well I GUESS I could help you fix up a boat
+  - It's not like I really wanted to eat anything anyways!!!!
+  - If I wanted to eat something, I'd want something filling...
+  - Real fishy, real sweet,  and real big.
+  - NO IT'S NOT DETAILED!!! I DIDN'T PUT THAT MUCH THOUGHT INTO IT
+  - HURRY UP BEFORE I EAT YOU!!!
+  RepeatDialogueLines:
+  - hmph...
+  - You don't have anything for me?? whatever...
+  - I knew it, you were kidding!
+  - HMPH!!!!!
+  TypeSpeed: 0.02
+  playerMovement: {fileID: 2010922542}
+  timer: {fileID: 627986504}
+  recipe: {fileID: 1124293443}
+  statusBarManager: {fileID: 330585549}
+  recipeUI: {fileID: 1222864181}
+  boatProgress: {fileID: 421438356}
+--- !u!135 &1124293446
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124293441}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.091779
+  m_Center: {x: -0.27796435, y: 0, z: -0.21875167}
+--- !u!212 &1124293447
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124293441}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 66335558599395746, guid: 4983ab329b8ae4954a88005c60c489e6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 5.93, y: 8.18}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &1136964567
 GameObject:
   m_ObjectHideFlags: 0
@@ -16578,7 +16673,6 @@ SceneRoots:
   - {fileID: 2010922545}
   - {fileID: 1365767331}
   - {fileID: 1018328812}
-  - {fileID: 408368443}
   - {fileID: 2145229061}
   - {fileID: 428757633}
   - {fileID: 970302749}
@@ -16591,4 +16685,5 @@ SceneRoots:
   - {fileID: 1428251584}
   - {fileID: 567053048}
   - {fileID: 343084045}
+  - {fileID: 408368443}
   - {fileID: 2082466340}
