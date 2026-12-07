@@ -1120,7 +1120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeManager
   statusBarManager: {fileID: 330585549}
-  requiredFishiness: 90
+  requiredFishiness: 60
   requiredIce: 40
   requiredSweetness: 30
   passLine:
