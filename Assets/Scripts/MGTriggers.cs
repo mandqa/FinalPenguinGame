@@ -1,5 +1,8 @@
 using UnityEngine;
 using TMPro;
+using Unity.Cinemachine;
+
+
 
 public class MGTriggers : MonoBehaviour
 {
@@ -12,6 +15,21 @@ public class MGTriggers : MonoBehaviour
     [SerializeField] public string thisMG;
 
     public bool canInteract;
+    
+    public CinemachineCamera minigameCam;
+    
+    //fishing difficulty
+    public float hookPowerMultiplier = 1f;
+    public float hookSizeMultiplier = 1f;
+    
+    //bush difficulty
+    public float bushSpeedMultiplier = 1f;
+    
+    //Ice diff
+    public float iceClicksMultiplier = 1f;
+
+    bool locked = false;
+    bool playerInside = false;
 
     void Update()
     {
@@ -39,6 +57,33 @@ public class MGTriggers : MonoBehaviour
             EInteractPrompt.SetActive(true);
         }
     }
+    
+    public void Lock()
+    {
+        locked = true;
+
+        if (canInteract)
+        {
+            canInteract = false;
+            EInteractPrompt.SetActive(false);
+        }
+    }
+
+    public void unlock()
+    {
+        locked = false;
+        if (playerInside)
+        {
+            EnableInteract();
+        }
+    }
+
+    void EnableInteract()
+    {
+        canInteract = true;
+        EInteractText.text = "Press [E] to " + thisMG;
+        EInteractPrompt.SetActive(true);
+    }
 
     void showInstruction()
     {
@@ -61,9 +106,12 @@ public class MGTriggers : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            canInteract = true;
-            EInteractText.text = "Press [E] to " + thisMG;
-            EInteractPrompt.SetActive(true);
+            playerInside = true;
+
+            if (!locked)
+            {
+                EnableInteract();
+            }
         }
     }
 
@@ -71,8 +119,18 @@ public class MGTriggers : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            canInteract = false;
-            EInteractPrompt.SetActive(false);
+            playerInside = false;
+
+            if (canInteract)
+            {
+                canInteract = false;
+                EInteractPrompt.SetActive(false);
+            }
         }
+    }
+
+    public void HideInstruction()
+    {
+        instructionPrompt.SetActive(false);
     }
 }

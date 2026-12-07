@@ -10,7 +10,7 @@ public class Timer : MonoBehaviour
 
     [SerializeField] private Transform Player;
     
-    [SerializeField] private Dialogue dialogue;
+   // [SerializeField] private Dialogue dialogue;
 
     [SerializeField] private Transform[] SpawnPoints;
     [SerializeField] private CinemachineImpulseSource impulseSource;
@@ -34,6 +34,10 @@ public class Timer : MonoBehaviour
     [SerializeField] private StatusBarManager statusBarManager;
     
     [SerializeField] private MGCameraViews mgViews;
+    
+    private Transform[] currentSpawnPoints;
+    
+    [SerializeField] RecipeUI recipeUI;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -97,10 +101,11 @@ public class Timer : MonoBehaviour
         TimerSlider.fillRect.GetComponent<Image>().color = currentColor;
     }
 
-    public void StartTimer()
+    public void StartTimer(Transform[] newSpawnPoints)
     {
         //prevents timer from resetting if already running
         if(timerRunning) return;
+        currentSpawnPoints = newSpawnPoints;
         timeRemaining = 60f;
         timerRunning = true;
 
@@ -112,13 +117,22 @@ public class Timer : MonoBehaviour
     //moves player to random spawn point
     private void RespawnPlayer()
     {
-        if (SpawnPoints.Length == 0)
+        Transform[] points = SpawnPoints;
+
+        if (currentSpawnPoints != null && currentSpawnPoints.Length > 0)
+        {
+            points = currentSpawnPoints;
+        }
+
+        if (points.Length == 0)
+        {
             return;
+        }
 
         //picks rand spawn point from array
-        int randomSpawn = Random.Range(0, SpawnPoints.Length);
+        int randomSpawn = Random.Range(0, points.Length);
         //moves player to pos selected spawn point
-        Player.position = SpawnPoints[randomSpawn].position;
+        Player.position = points[randomSpawn].position;
     }
 
     private void UpdateTimerDisplay()
@@ -132,6 +146,7 @@ public class Timer : MonoBehaviour
 
     private IEnumerator AvalancheSequence()
     {
+        recipeUI.HideRecipe();
         playerMovement.FreezePlayer();
         mgViews.AbortMinigame();
         TimerText.gameObject.SetActive(false);
@@ -162,10 +177,12 @@ public class Timer : MonoBehaviour
         statusBarManager.ResetBars();
         statusBarManager.statusBarImageVisibility.SetActive(false);
         
-        if (dialogue != null)
+        
+        foreach (Dialogue npc in FindObjectsByType<Dialogue>(FindObjectsSortMode.None))
         {
-            dialogue.ResetDialogue();
+            npc.ResetDialogue();
         }
+        
         if (SnowParticles != null)
         {
             SnowParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);

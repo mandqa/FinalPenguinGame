@@ -32,21 +32,33 @@ public class Dialogue : MonoBehaviour
 
     [SerializeField] RecipeUI recipeUI;
     
+    [SerializeField] private BoatProgress boatProgress;
+
+    [SerializeField] MGTriggers[] myTriggers;
+    bool cleared = false;
+
+    [SerializeField] Transform[] respawnPoints;
+
+    bool inLimbo = false;
+    
     // Update is called once per frame
     private void Update()
     {
-        InteractPrompt.SetActive(canInteract);
-
         if (canInteract && !isInteracting && Input.GetKeyDown(KeyCode.Space))
+        {
             StartDialogue();
+        }
 
         if (isInteracting && NextLinePrompt.activeInHierarchy && Input.GetKeyDown(KeyCode.Space))
+        {
             NextLine();
+        }
     }
 
     private void StartDialogue()
     {
         canInteract = false;
+        InteractPrompt.SetActive(false);
         isInteracting = true;
         
         playerMovement.FreezePlayer();
@@ -54,29 +66,34 @@ public class Dialogue : MonoBehaviour
         DialogueText.text = "";
         NextLinePrompt.SetActive(false);
         DialogueBox.SetActive(true);
-        statusBarManager.statusBarImageVisibility.SetActive(false);
-        
-        
-        //random dialogue system before recipe added
-        /*if (firstdialogueFinished)
+
+        if (!cleared)
         {
-            int randomIndex = Random.Range(0, RepeatDialogueLines.Length);
-            currentDialogueLines = new string[]
-            {
-                RepeatDialogueLines[randomIndex]
-            };
+            statusBarManager.statusBarImageVisibility.SetActive(false);
         }
-        else
-        {
-            currentDialogueLines = DialogueLines;
-        }*/
-        
         //testing recipe dialogue
-        if (firstdialogueFinished)
+        if (cleared)
+        {
+            currentDialogueLines = recipe.clearedLines;
+        }
+        else if (inLimbo && recipe.limboDialogue.Length > 0)
+        {
+            int pick = Random.Range(0, recipe.limboDialogue.Length);
+            currentDialogueLines = new string[] { recipe.limboDialogue[pick] };
+        }
+        else if (firstdialogueFinished)
         {
             lastResultPassed = recipe.MeetsRequirements();
-            string resultLine = lastResultPassed ? recipe.PassLine : recipe.FailLine;
-            currentDialogueLines = new string[] { resultLine };
+
+            if (lastResultPassed)
+            {
+                timer.StopTimer();
+                currentDialogueLines = recipe.passLine;
+            }
+            else
+            {
+                currentDialogueLines = new string[] { recipe.failLine };
+            }
         }
         else
         {
@@ -128,8 +145,15 @@ public class Dialogue : MonoBehaviour
             isInteracting = false;
             playerMovement.UnfreezePlayer();
             canInteract = true;
+            InteractPrompt.SetActive(true);
+            
+            if (cleared)
+            {
+                return;
+            }
+            
             statusBarManager.statusBarImageVisibility.SetActive(true);
-
+            
             if (!recipe.MeetsRequirements())
             {
                 recipeUI.RecipeWindow.SetActive(true);
@@ -139,19 +163,26 @@ public class Dialogue : MonoBehaviour
                 recipeUI.RecipeWindow.SetActive(false);
             }
             
-
             if (!firstdialogueFinished)
             {
                 firstdialogueFinished = true;
-                timer.StartTimer();
+                inLimbo = false;
+                timer.StartTimer(respawnPoints);
+                recipeUI.ShowRecipeButton();
+
+                foreach (MGTriggers trigger in myTriggers)
+                {
+                    trigger.unlock();
+                }
             }
             else if (lastResultPassed)
             {
-                firstdialogueFinished = false;
-                timer.StopTimer();
                 statusBarManager.ResetBars();
                 recipeUI.RecipeButton.SetActive(false);
                 recipeUI.RecipeWindow.SetActive(false);
+                boatProgress.ObtainPart();
+                cleared = true;
+                LockTriggers();
             }
         }
     }
@@ -160,26 +191,39 @@ public class Dialogue : MonoBehaviour
         if (collision.CompareTag("Player") && !isInteracting)
         {
             canInteract = true;
+            InteractPrompt.SetActive(true);
         }
     }
 
     private void OnTriggerExit(Collider collision)
     {
-        if(collision.CompareTag("Player"))
-            {
+        if (collision.CompareTag("Player"))
+        {
             canInteract = false;
-            }
+            InteractPrompt.SetActive(false);
+        }
+
     }
 
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void LockTriggers()
+    {
+        foreach (MGTriggers trigger in myTriggers)
+        {
+            trigger.Lock();
+        }
+    }
+
     void Start()
     {
-        
+        LockTriggers();
     }
 
     public void ResetDialogue()
     {
+        if (firstdialogueFinished && !cleared)
+        {
+            inLimbo = true;
+        }
         //original dialogue to play again
         firstdialogueFinished = false;
         //reset dialogue progress
@@ -189,9 +233,11 @@ public class Dialogue : MonoBehaviour
         DialogueBox.SetActive(false);
         NextLinePrompt.SetActive(false);
         InteractPrompt.SetActive(false);
+        recipeUI.HideRecipe();
 
         isInteracting = false;
         canInteract = false;
+        LockTriggers();
     }
     
 }
