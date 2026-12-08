@@ -427,6 +427,159 @@ Transform:
   - {fileID: 1484333206}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &60931793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 60931794}
+  - component: {fileID: 60931797}
+  - component: {fileID: 60931796}
+  - component: {fileID: 60931795}
+  m_Layer: 5
+  m_Name: ObjectiveUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &60931794
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60931793}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 428757633}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -137, y: 154}
+  m_SizeDelta: {x: 426.3904, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &60931795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60931793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aed608abcae24194dba945106e89650e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveUI
+  objectiveText: {fileID: 60931796}
+  startObjective: Talk to the rat
+  recipeWindow: {fileID: 1222864181}
+--- !u!114 &60931796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60931793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: New Text
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 28
+  m_fontSizeBase: 28
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &60931797
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60931793}
+  m_CullTransparentMesh: 1
 --- !u!1 &77742968
 GameObject:
   m_ObjectHideFlags: 0
@@ -672,7 +825,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!135 &108712538
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1071,6 +1224,58 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146964872}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &149943993
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 149943994}
+  - component: {fileID: 149943995}
+  m_Layer: 5
+  m_Name: Boat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &149943994
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149943993}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 421438355}
+  - {fileID: 1850092212}
+  - {fileID: 1286398531}
+  - {fileID: 457053529}
+  m_Father: {fileID: 1919021373}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 179.99998}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &149943995
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149943993}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &171304344
 GameObject:
   m_ObjectHideFlags: 0
@@ -1121,8 +1326,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RecipeManager
   statusBarManager: {fileID: 330585549}
   requiredFishiness: 60
-  requiredIce: 40
-  requiredSweetness: 30
+  requiredIce: 60
+  requiredSweetness: 0
   passLine:
   - nomnomnomnom
   - zzz....delicious.....
@@ -1133,6 +1338,10 @@ MonoBehaviour:
   limboDialogue:
   - Wasn't fast enough it seems....zzzz
   - zzzz....where's my fish.....
+  talkObjective: Talk to the Seal
+  makeObjective: Make the Fishy Ice Treat
+  deliverObjective: Deliver the Treat
+  clearedObjective: Go Northeast!
 --- !u!114 &171304347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1179,13 +1388,13 @@ MonoBehaviour:
   recipe: {fileID: 171304346}
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
-  boatProgress: {fileID: 421438356}
+  boatProgress: {fileID: 1919021374}
   myTriggers:
   - {fileID: 1290888762}
-  - {fileID: 655342421}
   - {fileID: 146964875}
   respawnPoints:
   - {fileID: 2020811018}
+  objectiveUI: {fileID: 60931795}
 --- !u!135 &171304349
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1881,6 +2090,41 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1802890717}
   m_SourcePrefab: {fileID: 100100000, guid: baa29fd8df1074512b7ebd2f97f5c6cb, type: 3}
+--- !u!1 &308912400
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 308912401}
+  m_Layer: 5
+  m_Name: BigUIAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &308912401
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 308912400}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1919021373}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 151}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -2098,6 +2342,9 @@ MonoBehaviour:
   iceGame: {fileID: 211699091}
   bushGame: {fileID: 1856864975}
   pm: {fileID: 2010922542}
+  isInMinigameView: 0
+  boatProgress: {fileID: 1919021374}
+  objectiveUI: {fileID: 60931795}
 --- !u!1 &339220231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2356,6 +2603,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1222864181}
+        m_TargetAssemblyTypeName: RecipeUI, Assembly-CSharp
+        m_MethodName: OnRecipeClosed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &385561099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2558,30 +2817,7 @@ MonoBehaviour:
   DialogueText: {fileID: 2006495218}
   NextLinePrompt: {fileID: 485362602}
   DialogueLines:
-  - 'Oh, hello there! You''re new around these parts, aren''t you? '
-  - 'Wait... are you by chance the penguin who got separated from his family during
-    the avalanche? '
-  - 'Oh, dear! What a terrible thing... I do hope your wife and little ones are safe. '
-  - You say you need a boat? Well, you've come to the right rat! haha
-  - 'I''d be more than happy to help you out. There''s just one tiny problem... '
-  - 'Business has been awfully slow around here lately. I haven''t had a customer
-    in days! '
-  - 'But perhaps we can help each other out?  '
-  - 'You see, I''ve been craving some delicious icy treats, but I''m much too busy
-    to make them myself. '
-  - 'How about this? You whip up some frozen goodies for me, and I''ll give you some
-    materials for your boat in exchange! '
-  - 'Sounds like a deal? '
-  - 'First things first! Every great ice treat needs the right equipment.  '
-  - 'Here, take these! You''ll be needing them. '
-  - 'Take good care of these. They''ll be your best friends around here! '
-  - 'Oh! And one more thing... '
-  - 'I almost forgot to mention that the weather around here has been rather unpredictable
-    lately. '
-  - 'You might want to work quickly. Wouldn''t want another avalanche interrupting
-    our little business venture, now do we! '
-  - Now, heres your insructions for your first task!
-  - Goodluck!
+  - TempDialogue...
   RepeatDialogueLines:
   - What are you doing here? Get to work!
   - Hurry Up! I dont have all day!
@@ -2593,13 +2829,12 @@ MonoBehaviour:
   recipe: {fileID: 408368446}
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
-  boatProgress: {fileID: 421438356}
+  boatProgress: {fileID: 1919021374}
   myTriggers:
-  - {fileID: 807235047}
-  - {fileID: 108712539}
   - {fileID: 2073211406}
   respawnPoints:
   - {fileID: 224836083}
+  objectiveUI: {fileID: 60931795}
 --- !u!114 &408368445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2627,9 +2862,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeManager
   statusBarManager: {fileID: 330585549}
-  requiredFishiness: 10
-  requiredIce: 10
-  requiredSweetness: 10
+  requiredFishiness: 0
+  requiredIce: 60
+  requiredSweetness: 0
   passLine:
   - 'Delicious! '
   - 'You have a knack for this stuff... '
@@ -2642,6 +2877,10 @@ MonoBehaviour:
   - The avalanche really sneaks up on you huh!
   - Go try again...
   - Where's my treat buddy.
+  talkObjective: Talk to the Rat
+  makeObjective: Make the Rat's Icy Treat
+  deliverObjective: 'Deliver the Treat '
+  clearedObjective: Go East!
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2781,9 +3020,8 @@ GameObject:
   - component: {fileID: 421438359}
   - component: {fileID: 421438358}
   - component: {fileID: 421438357}
-  - component: {fileID: 421438356}
   m_Layer: 5
-  m_Name: BoatPopup
+  m_Name: BoatBG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2796,45 +3034,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 421438354}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1850092212}
-  - {fileID: 1286398531}
-  - {fileID: 457053529}
-  m_Father: {fileID: 1919021373}
+  m_Children: []
+  m_Father: {fileID: 149943994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 180}
+  m_AnchoredPosition: {x: 0, y: -0.000015258789}
   m_SizeDelta: {x: 700, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &421438356
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 421438354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84852935572ffac429306fe9b1762152, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BoatProgress
-  pieces:
-  - {fileID: 1850092213}
-  - {fileID: 1286398532}
-  - {fileID: 457053530}
-  popupGroup: {fileID: 421438357}
-  allPartObtained:
-    m_PersistentCalls:
-      m_Calls: []
-  dimAlpha: 0.3
-  fadeTime: 0.5
-  holdTime: 1.5
-  partsObtained: 0
 --- !u!225 &421438357
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2993,6 +3204,7 @@ RectTransform:
   - {fileID: 1222864180}
   - {fileID: 2092945268}
   - {fileID: 1919021373}
+  - {fileID: 60931794}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3167,11 +3379,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 421438355}
+  m_Father: {fileID: 149943994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: -28}
+  m_AnchoredPosition: {x: 100, y: 1.9999981}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &457053530
@@ -3855,7 +4067,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &655342419
 Transform:
   m_ObjectHideFlags: 0
@@ -4740,7 +4952,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!23 &807235044
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6155,9 +6367,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeManager
   statusBarManager: {fileID: 330585549}
-  requiredFishiness: 100
-  requiredIce: 90
-  requiredSweetness: 90
+  requiredFishiness: 90
+  requiredIce: 40
+  requiredSweetness: 60
   passLine:
   - This...
   - This is so delicious!!!!
@@ -6168,6 +6380,10 @@ MonoBehaviour:
   - Go find your family!!!
   limboDialogue:
   - tsk tsk, I knew you wouldn't be fast enough
+  talkObjective: Talk to the Polar Bear
+  makeObjective: Make the Filling Treat
+  deliverObjective: Deliver the Treat
+  clearedObjective: Go Find Your Family!!!
 --- !u!114 &1124293444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6218,13 +6434,14 @@ MonoBehaviour:
   recipe: {fileID: 1124293443}
   statusBarManager: {fileID: 330585549}
   recipeUI: {fileID: 1222864181}
-  boatProgress: {fileID: 421438356}
+  boatProgress: {fileID: 1919021374}
   myTriggers:
   - {fileID: 189607093}
   - {fileID: 1902598740}
   - {fileID: 752927845}
   respawnPoints:
   - {fileID: 388035284}
+  objectiveUI: {fileID: 60931795}
 --- !u!135 &1124293446
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6563,12 +6780,15 @@ MonoBehaviour:
   ratRecipe: {fileID: 408368446}
   sealRecipe: {fileID: 171304346}
   bearRecipe: {fileID: 1124293443}
-  bp: {fileID: 421438356}
+  bp: {fileID: 1919021374}
   requirementText: {fileID: 1556303172}
   forNPCText: {fileID: 832028070}
   detailText: {fileID: 2127863842}
   RecipeWindow: {fileID: 1661306244}
   RecipeButton: {fileID: 1496588754}
+  objectiveUI: {fileID: 60931795}
+  mgCameraViews: {fileID: 330585550}
+  windowOpen: 0
 --- !u!1 &1240520039
 GameObject:
   m_ObjectHideFlags: 0
@@ -6600,6 +6820,41 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1917105985}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1244119447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1244119448}
+  m_Layer: 5
+  m_Name: MiniUIAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1244119448
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244119447}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.35, y: 0.35, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1919021373}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -328.7, y: 136.2}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1270040290
 GameObject:
   m_ObjectHideFlags: 0
@@ -6743,11 +6998,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 421438355}
+  m_Father: {fileID: 149943994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0, y: -28}
+  m_AnchoredPosition: {x: 0, y: 1.9999981}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1286398532
@@ -14240,11 +14495,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 421438355}
+  m_Father: {fileID: 149943994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -98, y: -28}
+  m_AnchoredPosition: {x: -98, y: 2}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1850092213
@@ -14828,6 +15083,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1919021373}
+  - component: {fileID: 1919021374}
   m_Layer: 5
   m_Name: BoatStuff
   m_TagString: Untagged
@@ -14847,7 +15103,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 421438355}
+  - {fileID: 149943994}
+  - {fileID: 308912401}
+  - {fileID: 1244119448}
   m_Father: {fileID: 428757633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -14855,6 +15113,35 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -176.6}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1919021374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919021372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84852935572ffac429306fe9b1762152, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatProgress
+  pieces:
+  - {fileID: 1850092213}
+  - {fileID: 1286398532}
+  - {fileID: 457053530}
+  boat: {fileID: 149943994}
+  boatGroup: {fileID: 149943995}
+  dimGroup: {fileID: 421438357}
+  bigAnchor: {fileID: 308912401}
+  miniAnchor: {fileID: 1244119448}
+  allPartObtained:
+    m_PersistentCalls:
+      m_Calls: []
+  dimAlpha: 0.3
+  fadeTime: 0.5
+  moveTime: 0.7
+  holdTime: 2
+  partsObtained: 0
 --- !u!1 &1922055212
 GameObject:
   m_ObjectHideFlags: 0
@@ -15672,7 +15959,7 @@ Transform:
   m_GameObject: {fileID: 2073211404}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.45, y: 0, z: 15.380001}
+  m_LocalPosition: {x: -12.45, y: 0, z: 12.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15783,7 +16070,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f78817d51fa4e74c9832212208c981c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarrierManager
-  boatProgress: {fileID: 421438356}
+  boatProgress: {fileID: 1919021374}
   barriers:
   - {fileID: 1664652592}
   - {fileID: 1833760339}
