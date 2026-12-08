@@ -1,24 +1,42 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class BoatProgress : MonoBehaviour
 {
     [SerializeField] private Image[] pieces;
-    [SerializeField] private CanvasGroup popupGroup;
+    [SerializeField] private Transform boat;
+    [SerializeField] private CanvasGroup boatGroup;
+    [SerializeField] private CanvasGroup dimGroup;
+    [SerializeField] private Transform bigAnchor;
+    [SerializeField] private Transform miniAnchor;
     [SerializeField] private UnityEvent allPartObtained;
-    
+
     [SerializeField] private float dimAlpha = 0.3f;
     [SerializeField] private float fadeTime = 0.5f;
+    [SerializeField] private float moveTime = 0.7f;
     [SerializeField] private float holdTime = 2f;
-    
+
     public int partsObtained = 0;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    private bool hudAllowed = true;
+    private bool animating = false;
+
+    private void Start()
     {
-        popupGroup.alpha = 0f;
+        dimGroup.alpha = 0f;
+        boatGroup.alpha = 0f;
+        SetPieceAlphas(0);
+        PlaceAtMini();
+    }
+
+    private void Update()
+    {
+        if (!animating)
+        {
+            PlaceAtMini();
+        }
     }
 
     public void ObtainPart()
@@ -33,27 +51,57 @@ public class BoatProgress : MonoBehaviour
         StartCoroutine(ShowPopup(newIndex));
     }
 
-    private IEnumerator ShowPopup(int newIndex)
+    public void SetMiniVisible(bool visible)
     {
-        for (int i = 0; i < pieces.Length; i++)
+        hudAllowed = visible;
+        UpdateBoatVisibility();
+    }
+
+    private void UpdateBoatVisibility()
+    {
+        if (animating)
         {
-            if (i < newIndex)
-            {
-                SetAlpha(pieces[i], 1f);
-            }
-            else
-            {
-                
-                SetAlpha(pieces[i], dimAlpha);
-                
-            }
+            return;
         }
 
-        yield return FadeGroup(0f, 1f);
+        if (hudAllowed && partsObtained > 0)
+        {
+            boatGroup.alpha = 1f;
+        }
+        else
+        {
+            boatGroup.alpha = 0f;
+        }
+    }
+
+    private IEnumerator ShowPopup(int newIndex)
+    {
+        animating = true;
+        SetPieceAlphas(newIndex);
+
+        if (newIndex == 0)
+        {
+            boat.position = bigAnchor.position;
+            boat.localScale = bigAnchor.localScale;
+            StartCoroutine(FadeGroup(dimGroup, 0f, 1f));
+            yield return FadeGroup(boatGroup, 0f, 1f);
+        }
+        else
+        {
+            boatGroup.alpha = 1f;
+            StartCoroutine(FadeGroup(dimGroup, 0f, 1f));
+            yield return MoveBoat(bigAnchor);
+        }
+
         yield return new WaitForSeconds(0.5f);
         yield return FadePiece(pieces[newIndex], dimAlpha, 1f);
         yield return new WaitForSeconds(holdTime);
-        yield return FadeGroup(1f, 0f);
+
+        StartCoroutine(FadeGroup(dimGroup, 1f, 0f));
+        yield return MoveBoat(miniAnchor);
+
+        animating = false;
+        UpdateBoatVisibility();
 
         if (newIndex == pieces.Length - 1)
         {
@@ -61,18 +109,58 @@ public class BoatProgress : MonoBehaviour
         }
     }
 
-    private IEnumerator FadeGroup(float from, float to)
+    private void PlaceAtMini()
+    {
+        boat.position = miniAnchor.position;
+        boat.localScale = miniAnchor.localScale;
+    }
+
+    private void SetPieceAlphas(int obtainedCount)
+    {
+        for (int i = 0; i < pieces.Length; i++)
+        {
+            if (i < obtainedCount)
+            {
+                SetAlpha(pieces[i], 1f);
+            }
+            else
+            {
+                SetAlpha(pieces[i], dimAlpha);
+            }
+        }
+    }
+
+    private IEnumerator MoveBoat(Transform target)
+    {
+        Vector3 startPos = boat.position;
+        Vector3 startScale = boat.localScale;
+        float timer = 0f;
+
+        while (timer < moveTime)
+        {
+            timer += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, timer / moveTime);
+            boat.position = Vector3.Lerp(startPos, target.position, t);
+            boat.localScale = Vector3.Lerp(startScale, target.localScale, t);
+            yield return null;
+        }
+
+        boat.position = target.position;
+        boat.localScale = target.localScale;
+    }
+
+    private IEnumerator FadeGroup(CanvasGroup group, float from, float to)
     {
         float timer = 0f;
 
         while (timer < fadeTime)
         {
             timer += Time.deltaTime;
-            popupGroup.alpha = Mathf.Lerp(from, to, timer / fadeTime);
+            group.alpha = Mathf.Lerp(from, to, timer / fadeTime);
             yield return null;
         }
 
-        popupGroup.alpha = to;
+        group.alpha = to;
     }
 
     private IEnumerator FadePiece(Image piece, float from, float to)

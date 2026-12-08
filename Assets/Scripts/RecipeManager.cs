@@ -16,6 +16,13 @@ public class RecipeManager : MonoBehaviour
     [SerializeField] public string[] clearedLines = { "Go talk to my friends East!" };
     //what the NPC says after an avalanche and you haven't cleared them yet
     [SerializeField] public string[] limboDialogue = { "Go try again!" };
+
+
+    [SerializeField] public string talkObjective = "Talk to the Rat";
+    [SerializeField] public string makeObjective = "Go make the Rat's Treat";
+    [SerializeField] public string deliverObjective = "Go talk to the rat to deliver the treat!";
+    [SerializeField] public string clearedObjective = "Go East to Find the Rat's Friends";
+    
     public bool MeetsRequirements()
     {
         bool fishyEnough = Mathf.RoundToInt(statusBarManager.fishiness) >= requiredFishiness;
