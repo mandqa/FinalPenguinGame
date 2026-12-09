@@ -42,6 +42,9 @@ public class Dialogue : MonoBehaviour
     bool inLimbo = false;
     
     [SerializeField] private ObjectiveUI objectiveUI;
+    [SerializeField] NPCSpriteManager spriteManager;
+
+    bool introPlaying = false;
     
     // Update is called once per frame
     private void Update()
@@ -85,15 +88,20 @@ public class Dialogue : MonoBehaviour
         {
             statusBarManager.statusBarImageVisibility.SetActive(false);
         }
+
+        introPlaying = false;
         //testing recipe dialogue
         if (cleared)
         {
             currentDialogueLines = recipe.clearedLines;
+            spriteManager.setSprite(spriteManager.smugSprite);
         }
         else if (inLimbo && recipe.limboDialogue.Length > 0)
         {
             int pick = Random.Range(0, recipe.limboDialogue.Length);
             currentDialogueLines = new string[] { recipe.limboDialogue[pick] };
+            spriteManager.setSprite(spriteManager.sadSprite);
+            boatProgress.SetMiniVisible(true);
         }
         else if (firstdialogueFinished)
         {
@@ -103,15 +111,19 @@ public class Dialogue : MonoBehaviour
             {
                 timer.StopTimer();
                 currentDialogueLines = recipe.passLine;
+                spriteManager.setSprite(spriteManager.happyPassSprite);
             }
             else
             {
                 currentDialogueLines = new string[] { recipe.failLine };
+                spriteManager.setSprite(spriteManager.disappointedSprite);
             }
         }
         else
         {
             currentDialogueLines = DialogueLines;
+            introPlaying = true;
+            spriteManager.setSprite(spriteManager.firstInteractionSprite);
         }
         lineIndex = 0;
         StartCoroutine(WriteLine());
@@ -136,6 +148,10 @@ public class Dialogue : MonoBehaviour
             NextLinePrompt.SetActive(false);
 
             lineIndex++;
+            if (introPlaying)
+            {
+                spriteManager.setSprite(spriteManager.defaultSprite);
+            }
             StartCoroutine(WriteLine());
         }
         // else
@@ -159,6 +175,10 @@ public class Dialogue : MonoBehaviour
             isInteracting = false;
             playerMovement.UnfreezePlayer();
             canInteract = true;
+            
+            spriteManager.setSprite(spriteManager.defaultSprite);
+            
+            
             InteractPrompt.SetActive(true);
             boatProgress.SetMiniVisible(true);
             objectiveUI.ShowObjectiveUI(true);
@@ -241,6 +261,7 @@ public class Dialogue : MonoBehaviour
 
     public void ResetDialogue()
     {
+        spriteManager.setSprite(spriteManager.defaultSprite);
         if (firstdialogueFinished && !cleared)
         {
             inLimbo = true;
