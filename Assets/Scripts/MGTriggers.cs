@@ -98,7 +98,7 @@ public class MGTriggers : MonoBehaviour
         }
         if (thisMG == "Shave Ice")
         {
-            InstructionText.text = "Click to Mine\n[Esc] to Exit";
+            InstructionText.text = "Click to Shave Ice\n[Esc] to Exit";
         }
     }
 
