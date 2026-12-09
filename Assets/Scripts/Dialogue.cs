@@ -101,7 +101,7 @@ public class Dialogue : MonoBehaviour
             int pick = Random.Range(0, recipe.limboDialogue.Length);
             currentDialogueLines = new string[] { recipe.limboDialogue[pick] };
             spriteManager.setSprite(spriteManager.sadSprite);
-            boatProgress.SetMiniVisible(true);
+           
         }
         else if (firstdialogueFinished)
         {
@@ -202,6 +202,11 @@ public class Dialogue : MonoBehaviour
             if (!firstdialogueFinished)
             {
                 firstdialogueFinished = true;
+                if (inLimbo)
+                {
+                    boatProgress.ShowAfterLimbo();
+                }
+
                 inLimbo = false;
                 recipeUI.ShowRecipeButton();
                 objectiveUI.ShowRecipe(recipe);
@@ -268,7 +273,6 @@ public class Dialogue : MonoBehaviour
             objectiveUI.Show(recipe.talkObjective);
         }
         
-        boatProgress.SetMiniVisible(true);
         objectiveUI.ShowObjectiveUI(true);
         //original dialogue to play again
         firstdialogueFinished = false;

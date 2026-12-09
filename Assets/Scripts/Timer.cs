@@ -38,7 +38,7 @@ public class Timer : MonoBehaviour
     private Transform[] currentSpawnPoints;
     
     [SerializeField] RecipeUI recipeUI;
-    [SerializeField] BoatProgress BoatProgress;
+    [SerializeField] private BoatProgress boatProgress;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -148,9 +148,10 @@ public class Timer : MonoBehaviour
     private IEnumerator AvalancheSequence()
     {
         recipeUI.HideRecipe();
-        BoatProgress.SetMiniVisible(false);
+        
         playerMovement.FreezePlayer();
         playerMovement.SetDead();
+        boatProgress.HideForAvalanche();
         mgViews.AbortMinigame();
         TimerText.gameObject.SetActive(false);
         //trigger camera shake

@@ -72,20 +72,20 @@ public class RecipeUI : MonoBehaviour
         if (bp.partsObtained == 0)
         {
             currentRecipe = ratRecipe;
-            forNPCText.text = "A Treat Fit for a Rat";
-            detailText.text = "Utilize a Bit of Everything";
+            forNPCText.text = "An Icy Treat";
+            detailText.text = "Go shave off some ice!!!";
         }
         else if (bp.partsObtained == 1)
         {
             currentRecipe = sealRecipe;
-            forNPCText.text = "A Fishy Treat for a Sleepy Seal";
-            detailText.text = "Fish as Much as Possible!!!";
+            forNPCText.text = "A Fishy Treat";
+            detailText.text = "Try going fishing!!!";
         }
         else if (bp.partsObtained == 2)
         {
             currentRecipe = bearRecipe;
-            forNPCText.text = "A Filling Treat for a Bashful Bear?";
-            detailText.text = "Seems Like They're a Bit Shy...";
+            forNPCText.text = "A Filling Treat";
+            detailText.text = "Seems like there's a berry bush...";
         }
     }
 
@@ -95,17 +95,17 @@ public class RecipeUI : MonoBehaviour
 
         if (currentRecipe.requiredFishiness > 0)
         {
-            text += "Fishiness > " + currentRecipe.requiredFishiness + "%\n";
+            text += "Fulfill Fishiness > " + currentRecipe.requiredFishiness + "%\n";
         }
 
         if (currentRecipe.requiredSweetness > 0)
         {
-            text += "Sugar Content > " + currentRecipe.requiredSweetness + "%\n";
+            text += "Fulfill Sugar Content > " + currentRecipe.requiredSweetness + "%\n";
         }
 
         if (currentRecipe.requiredIce > 0)
         {
-            text += "Ice Content > " + currentRecipe.requiredIce + "%";
+            text += "Fulfill Ice Content > " + currentRecipe.requiredIce + "%";
         }
 
         requirementText.text = text;
