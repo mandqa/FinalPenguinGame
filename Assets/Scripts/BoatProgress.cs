@@ -23,6 +23,8 @@ public class BoatProgress : MonoBehaviour
     private bool hudAllowed = true;
     private bool animating = false;
 
+    bool avalancheHidden = false;
+
     private void Start()
     {
         dimGroup.alpha = 0f;
@@ -64,7 +66,7 @@ public class BoatProgress : MonoBehaviour
             return;
         }
 
-        if (hudAllowed && partsObtained > 0)
+        if (hudAllowed && partsObtained > 0 && !avalancheHidden)
         {
             boatGroup.alpha = 1f;
         }
@@ -182,5 +184,17 @@ public class BoatProgress : MonoBehaviour
         Color c = image.color;
         c.a = alpha;
         image.color = c;
+    }
+    
+    public void HideForAvalanche()
+    {
+        avalancheHidden = true;
+        UpdateBoatVisibility();
+    }
+
+    public void ShowAfterLimbo()
+    {
+        avalancheHidden = false;
+        UpdateBoatVisibility();
     }
 }
