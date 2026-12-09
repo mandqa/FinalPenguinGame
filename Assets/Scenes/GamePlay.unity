@@ -614,7 +614,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -182.3, y: -171.9805}
+  m_AnchoredPosition: {x: -144.6, y: -175.1}
   m_SizeDelta: {x: 155.22, y: 15.8995}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &77742970
@@ -1730,7 +1730,7 @@ RectTransform:
   m_GameObject: {fileID: 211699088}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.7, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 524539171}
@@ -1837,7 +1837,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1614142926, guid: 4f2f2fde943458940b350436d86ec6eb, type: 3}
+  m_Sprite: {fileID: -3410667577648490499, guid: 099abd75c330f475d8140cceeeea5e03, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2188,7 +2188,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 161.1
-  field of view: 100.5
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 1.01
   m_Depth: 10
@@ -2214,8 +2214,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.26185226, y: 0, z: 0, w: 0.96510804}
-  m_LocalPosition: {x: -9.052149, y: 2.9, z: -14.952217}
+  m_LocalRotation: {x: -0.123815514, y: 0.87281233, z: -0.2902529, w: -0.3723193}
+  m_LocalPosition: {x: 36.18, y: 5.27, z: 15.649999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2337,7 +2337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 452a8f02ad02a1d4094f658cbf7d4d82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MGCameraViews
-  playerCam: {fileID: 1365767330}
+  playerCam: {fileID: 752983514}
   fmg: {fileID: 3978695412775442031}
   iceGame: {fileID: 211699091}
   bushGame: {fileID: 1856864975}
@@ -3219,6 +3219,7 @@ RectTransform:
   - {fileID: 2092945268}
   - {fileID: 1919021373}
   - {fileID: 1375037380}
+  - {fileID: 60931794}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3928,7 +3929,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -204.9855, y: -189.76114}
+  m_AnchoredPosition: {x: -168.2, y: -189.76114}
   m_SizeDelta: {x: 203.3479, y: 28.0287}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &537363232
@@ -4563,7 +4564,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &752983511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5110,14 +5111,14 @@ RectTransform:
   m_GameObject: {fileID: 810715164}
   m_LocalRotation: {x: 0.24443032, y: -0.01524352, z: 0.0038905698, w: 0.9695393}
   m_LocalPosition: {x: 0, y: 0, z: -50.9068}
-  m_LocalScale: {x: 0.53528565, y: 0.5352858, z: 0.5352857}
+  m_LocalScale: {x: 2.22, y: 0.9, z: 0.5352857}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1687062451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -327.72403, y: -145.01427}
+  m_AnchoredPosition: {x: -202.4, y: -159.3}
   m_SizeDelta: {x: 200, y: 230}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &810715166
@@ -5140,7 +5141,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 3648953158149847029, guid: fee16aba61f2e44399c591a0d5c2b4da, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6700,7 +6701,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -205.67361, y: -153.94048}
+  m_AnchoredPosition: {x: -168.3, y: -160.9}
   m_SizeDelta: {x: 203.3479, y: 28.0287}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1159408150
@@ -7350,7 +7351,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1365767328}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
@@ -7656,7 +7657,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -206.3617, y: -117.61525}
+  m_AnchoredPosition: {x: -167.9, y: -129.5}
   m_SizeDelta: {x: 203.3479, y: 28.0287}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1417287186
@@ -7910,7 +7911,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -182.64, y: -100.9577}
+  m_AnchoredPosition: {x: -144.4, y: -116.2}
   m_SizeDelta: {x: 157.28, y: 18.1456}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1479247413
@@ -8984,7 +8985,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -171.08821, y: -136.60909}
+  m_AnchoredPosition: {x: -134.1, y: -144.9}
   m_SizeDelta: {x: 179.0154, y: 16.7979}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1623250734
@@ -9365,13 +9366,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 810715165}
   - {fileID: 77742969}
   - {fileID: 537363231}
   - {fileID: 1623250733}
   - {fileID: 1159408149}
   - {fileID: 1479247412}
   - {fileID: 1417287185}
-  - {fileID: 810715165}
   - {fileID: 1113021085}
   - {fileID: 507335790}
   - {fileID: 830171306}
@@ -15088,7 +15089,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2796634846186306268, guid: 6739f373ebc3fd24785dcca54b68f8ed, type: 3}
+  m_Sprite: {fileID: 3920459363311011548, guid: e572b4567bf7e41249798d6bb487421e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
