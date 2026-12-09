@@ -15,8 +15,20 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sprintSpeed = 8f;
 
     [SerializeField] private Transform cam;
+    
+    [SerializeField] private Sprite defaultSprite;
+    [SerializeField] private Sprite deadSprite;
+    [SerializeField] private Sprite[] walkFrames;
+    [SerializeField] private float walkFrameRate = 8f;
+    
+    [SerializeField] private Sprite sprintSprite;
+
+    private float walkTimer = 0f;
+    private bool isDead = false;
+    
     void Start()
     {
+        sr.sprite = defaultSprite;
         rb = gameObject.GetComponent<Rigidbody>();
         //if no cam assigned, use main
         if (cam == null)
@@ -66,29 +78,76 @@ public class PlayerMovement : MonoBehaviour
         moveDir = Vector3.ClampMagnitude(moveDir, 1f);
         //applied movement
         rb.linearVelocity = new Vector3(moveDir.x * currentSpeed, rb.linearVelocity.y, moveDir.z * currentSpeed);
-
-        //flip sprite based on camera relative left/right movement
-        float horizontalDirection = Vector3.Dot(moveDir, camRight);
         
-        //flip sprite depending on direction
-        if (horizontalDirection < -0.01f)
+        if (moveDir.sqrMagnitude > 0.001f)
         {
-            sr.flipX = true;
+            if (isSprinting && sprintSprite != null)
+            {
+                walkTimer = 0f;
+                sr.sprite = sprintSprite;
+            }
+            else
+            {
+                PlayWalkCycle();
+            }
         }
-        else if (horizontalDirection > 0.01f)
+        else
         {
-            sr.flipX = false;
+            walkTimer = 0f;
+            sr.sprite = defaultSprite;
         }
+        //flip sprite based on camera relative left/right movement
+        // float horizontalDirection = Vector3.Dot(moveDir, camRight);
+        //
+        // //flip sprite depending on direction
+        // if (horizontalDirection < -0.01f)
+        // {
+        //     sr.flipX = true;
+        // }
+        // else if (horizontalDirection > 0.01f)
+        // {
+        //     sr.flipX = false;
+        // }
     }
 
     public void FreezePlayer()
     {
         canMove = false;
         rb.linearVelocity = Vector3.zero;
+
+        if (!isDead)
+        {
+            sr.sprite = defaultSprite;
+        }
     }
 
     public void UnfreezePlayer()
     {
         canMove = true;
+    }
+    
+    private void PlayWalkCycle()
+    {
+        if (walkFrames.Length == 0)
+        {
+            return;
+        }
+
+        walkTimer += Time.deltaTime * walkFrameRate;
+        int frame = (int)walkTimer % walkFrames.Length;
+        sr.sprite = walkFrames[frame];
+    }
+
+    public void SetDead()
+    {
+        isDead = true;
+        sr.sprite = deadSprite;
+    }
+
+    public void SetAlive()
+    {
+        isDead = false;
+        walkTimer = 0f;
+        sr.sprite = defaultSprite;
     }
 }
