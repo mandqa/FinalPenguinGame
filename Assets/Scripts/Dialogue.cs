@@ -41,6 +41,8 @@ public class Dialogue : MonoBehaviour
 
     bool inLimbo = false;
     
+    [SerializeField] private ObjectiveUI objectiveUI;
+    
     // Update is called once per frame
     private void Update()
     {
@@ -55,6 +57,16 @@ public class Dialogue : MonoBehaviour
         }
     }
 
+    public void BeginAttempt()
+    {
+        timer.StartTimer(respawnPoints);
+
+        foreach (MGTriggers trigger in myTriggers)
+        {
+            trigger.unlock();
+        }
+    }
+
     private void StartDialogue()
     {
         canInteract = false;
@@ -66,6 +78,8 @@ public class Dialogue : MonoBehaviour
         DialogueText.text = "";
         NextLinePrompt.SetActive(false);
         DialogueBox.SetActive(true);
+        boatProgress.SetMiniVisible(false);
+        objectiveUI.ShowObjectiveUI(false);
 
         if (!cleared)
         {
@@ -146,14 +160,16 @@ public class Dialogue : MonoBehaviour
             playerMovement.UnfreezePlayer();
             canInteract = true;
             InteractPrompt.SetActive(true);
-            
+            boatProgress.SetMiniVisible(true);
+            objectiveUI.ShowObjectiveUI(true);
+
             if (cleared)
             {
                 return;
             }
-            
+
             statusBarManager.statusBarImageVisibility.SetActive(true);
-            
+
             if (!recipe.MeetsRequirements())
             {
                 recipeUI.RecipeWindow.SetActive(true);
@@ -162,17 +178,21 @@ public class Dialogue : MonoBehaviour
             {
                 recipeUI.RecipeWindow.SetActive(false);
             }
-            
+
             if (!firstdialogueFinished)
             {
                 firstdialogueFinished = true;
                 inLimbo = false;
-                timer.StartTimer(respawnPoints);
                 recipeUI.ShowRecipeButton();
+                objectiveUI.ShowRecipe(recipe);
 
-                foreach (MGTriggers trigger in myTriggers)
+                if (!recipe.MeetsRequirements())
                 {
-                    trigger.unlock();
+                    recipeUI.dialogueSetup(this);
+                }
+                else
+                {
+                    BeginAttempt();
                 }
             }
             else if (lastResultPassed)
@@ -182,6 +202,7 @@ public class Dialogue : MonoBehaviour
                 recipeUI.RecipeWindow.SetActive(false);
                 boatProgress.ObtainPart();
                 cleared = true;
+                objectiveUI.Show(recipe.clearedObjective);
                 LockTriggers();
             }
         }
@@ -223,7 +244,11 @@ public class Dialogue : MonoBehaviour
         if (firstdialogueFinished && !cleared)
         {
             inLimbo = true;
+            objectiveUI.Show(recipe.talkObjective);
         }
+        
+        boatProgress.SetMiniVisible(true);
+        objectiveUI.ShowObjectiveUI(true);
         //original dialogue to play again
         firstdialogueFinished = false;
         //reset dialogue progress

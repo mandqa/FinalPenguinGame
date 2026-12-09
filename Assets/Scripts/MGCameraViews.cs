@@ -4,31 +4,20 @@ using Unity.Cinemachine;
 public class MGCameraViews : MonoBehaviour
 {
     public CinemachineCamera playerCam;
-    //public CinemachineCamera[] minigameCams;
-    
-    //triggers for rat
-    /*public MGTriggers fishTriggerRat;
-    public MGTriggers bushTriggerRat;
-    public MGTriggers iceTriggerRat;
-    //triggers for seal
-    public MGTriggers fishTriggerSeal;
-    public MGTriggers bushTriggerSeal;
-    public MGTriggers iceTriggerSeal;
-    //triggers for polar bear
-    public MGTriggers fishTriggerBear;
-    public MGTriggers bushTriggerBear;
-    public MGTriggers iceTriggerBear;*/
     
     [SerializeField] FishingMiniGame fmg;
     [SerializeField] IceCube iceGame;
     [SerializeField] PointerController bushGame;
     [SerializeField] PlayerMovement pm;
     
-    private bool isInMinigameView = false;
+    public bool isInMinigameView = false;
     private string activeMG = "";
 
     private MGTriggers[] triggers;
     private MGTriggers activeTrigger;
+    
+    [SerializeField] BoatProgress boatProgress;
+    [SerializeField] ObjectiveUI objectiveUI;
 
     void Start()
     {
@@ -85,6 +74,8 @@ public class MGCameraViews : MonoBehaviour
 
     void StartMinigame(MGTriggers trigger)
     {
+        boatProgress.SetMiniVisible(false);
+        objectiveUI.ShowObjectiveUI(false);
         pm.FreezePlayer();
         activeTrigger = trigger;
         activeMG = trigger.thisMG;
@@ -112,6 +103,8 @@ public class MGCameraViews : MonoBehaviour
     }
     public void AbortMinigame()
     {
+        boatProgress.SetMiniVisible(true);
+        objectiveUI.ShowObjectiveUI(true);
         if (!isInMinigameView)
         {
             return;
@@ -141,6 +134,8 @@ public class MGCameraViews : MonoBehaviour
 
     void EndMinigame()
     {
+        boatProgress.SetMiniVisible(true);
+        objectiveUI.ShowObjectiveUI(true);
         ResetToPlayerCamera();
         pm.UnfreezePlayer();
         activeTrigger.ShowPrompt();

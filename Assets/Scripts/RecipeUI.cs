@@ -19,6 +19,12 @@ public class RecipeUI : MonoBehaviour
     [SerializeField] public GameObject RecipeWindow;
     [SerializeField] public GameObject RecipeButton;
     
+    [SerializeField] ObjectiveUI objectiveUI;
+    [SerializeField] MGCameraViews mgCameraViews;
+
+    Dialogue pendingNPC;
+
+    public bool windowOpen = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,11 +34,37 @@ public class RecipeUI : MonoBehaviour
                                "Sugar Content > "+currentRecipe.requiredSweetness+"%\n"+
                                "Ice Content > "+currentRecipe.requiredIce+"%";
     }
+
+    public void dialogueSetup(Dialogue npc)
+    {
+        pendingNPC = npc;
+    }
+
+    public void OnRecipeClosed()
+    {
+        if (pendingNPC == null)
+        {
+            return;
+        }
+        Dialogue npc = pendingNPC;
+        pendingNPC = null;
+        npc.BeginAttempt();
+    }
     
     void Update()
     {
+        windowOpen = RecipeWindow.activeInHierarchy;
         checkRecipeHolder();
         writeRecipe();
+
+        if (windowOpen)
+        {
+            objectiveUI.ShowObjectiveUI(false);
+        }
+        else if(!windowOpen && !mgCameraViews.isInMinigameView)
+        {
+            objectiveUI.ShowObjectiveUI(true);
+        }
     }
 
     void checkRecipeHolder()
@@ -59,15 +91,31 @@ public class RecipeUI : MonoBehaviour
 
     void writeRecipe()
     {
-        requirementText.text = "Fishiness > "+currentRecipe.requiredFishiness+"%\n" +
-                               "Sugar Content > "+currentRecipe.requiredSweetness+"%\n"+
-                               "Ice Content > "+currentRecipe.requiredIce+"%";
+        string text = "";
+
+        if (currentRecipe.requiredFishiness > 0)
+        {
+            text += "Fishiness > " + currentRecipe.requiredFishiness + "%\n";
+        }
+
+        if (currentRecipe.requiredSweetness > 0)
+        {
+            text += "Sugar Content > " + currentRecipe.requiredSweetness + "%\n";
+        }
+
+        if (currentRecipe.requiredIce > 0)
+        {
+            text += "Ice Content > " + currentRecipe.requiredIce + "%";
+        }
+
+        requirementText.text = text;
     }
 
     public void HideRecipe()
     {
         RecipeWindow.SetActive(false);
         RecipeButton.SetActive(false);
+        pendingNPC = null;
     }
 
     public void ShowRecipeButton()
