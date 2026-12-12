@@ -1,10 +1,11 @@
 using UnityEngine;
+using UnityEngine.Serialization;
+using Unity.Cinemachine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    //public float speed;
     public float groundDist;
-    
+
     private bool canMove = true;
 
     public LayerMask terrainLayer;
@@ -15,22 +16,35 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sprintSpeed = 8f;
 
     [SerializeField] private Transform cam;
-    
+
     [SerializeField] private Sprite defaultSprite;
+
+    [SerializeField] private Sprite backSprite;
     [SerializeField] private Sprite deadSprite;
     [SerializeField] private Sprite[] walkFrames;
-    [SerializeField] private float walkFrameRate = 8f;
-    
-    [SerializeField] private Sprite sprintSprite;
 
+    [SerializeField] private Sprite[] backWalkFrames;
+    [SerializeField] private Sprite[] sprintFrames;
+    [SerializeField] private float walkFrameRate = 8f;
+    [SerializeField] private float sprintFrameRate = 12f;
+    
+    [SerializeField] private CinemachineInputAxisController cameraInput;
+    
+    [SerializeField] private MGCameraViews mgCameraViews;
     private float walkTimer = 0f;
     private bool isDead = false;
+    private bool lastMovedBack = false;
+    private Sprite[] activeCycle;
     
+    
+
+    public bool CanMove => canMove;
+
     void Start()
     {
         sr.sprite = defaultSprite;
         rb = gameObject.GetComponent<Rigidbody>();
-        //if no cam assigned, use main
+
         if (cam == null)
         {
             cam = Camera.main.transform;
@@ -40,74 +54,87 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         if (!canMove)
-            return;
-        /*RaycastHit hit;
-        Vector3 castPos = transform.position;
-        castPos.y += 1;
-        if (Physics.Raycast(castPos, -transform.up, out hit, Mathf.Infinity, terrainLayer))
         {
-            if (hit.collider != null)
-            {
-                Vector3 movePos = transform.position;
-                movePos.y = hit.point.y + groundDist;
-                transform.position = movePos;
-            }
+            return;
         }
-        */
-        
+
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
-        
-        //checks if left shift being held
+        float rawX = Input.GetAxisRaw("Horizontal");
+        float rawZ = Input.GetAxisRaw("Vertical");
+
         bool isSprinting = Input.GetKey(KeyCode.LeftShift);
-        //choose between walk and sprint
         float currentSpeed = isSprinting ? sprintSpeed : walkSpeed;
 
-        //camera directions 
         Vector3 camForward = cam.forward;
         Vector3 camRight = cam.right;
-        
-        //camera directions
+
         camForward.y = 0f;
         camRight.y = 0f;
 
         camForward.Normalize();
         camRight.Normalize();
-        //Debug.Log("horizontal" + x + "vertical" + z);
-        Vector3 moveDir = (camForward * z) + (camRight * x); 
+
+        Vector3 moveDir = (camForward * z) + (camRight * x);
         moveDir = Vector3.ClampMagnitude(moveDir, 1f);
-        //applied movement
         rb.linearVelocity = new Vector3(moveDir.x * currentSpeed, rb.linearVelocity.y, moveDir.z * currentSpeed);
-        
-        if (moveDir.sqrMagnitude > 0.001f)
+
+        UpdateSprite(rawX, rawZ, isSprinting);
+    }
+
+    private void UpdateSprite(float rawX, float rawZ, bool isSprinting)
+    {
+        bool pressingMove = Mathf.Abs(rawX) > 0.1f || Mathf.Abs(rawZ) > 0.1f;
+
+        if (!pressingMove)
         {
-            if (isSprinting && sprintSprite != null)
-            {
-                walkTimer = 0f;
-                sr.sprite = sprintSprite;
-            }
-            else
-            {
-                PlayWalkCycle();
-            }
+            walkTimer = 0f;
+            activeCycle = null;
+            sr.sprite = GetIdleSprite();
+        }
+        else if (isSprinting && sprintFrames.Length > 0)
+        {
+            lastMovedBack = false;
+            PlayCycle(sprintFrames, sprintFrameRate);
+        }
+        else if (rawZ < -0.1f && backWalkFrames.Length > 0)
+        {
+            lastMovedBack = true;
+            PlayCycle(backWalkFrames, walkFrameRate);
         }
         else
         {
-            walkTimer = 0f;
-            sr.sprite = defaultSprite;
+            lastMovedBack = false;
+            PlayCycle(walkFrames, walkFrameRate);
         }
-        //flip sprite based on camera relative left/right movement
-        // float horizontalDirection = Vector3.Dot(moveDir, camRight);
-        //
-        // //flip sprite depending on direction
-        // if (horizontalDirection < -0.01f)
-        // {
-        //     sr.flipX = true;
-        // }
-        // else if (horizontalDirection > 0.01f)
-        // {
-        //     sr.flipX = false;
-        // }
+    }
+
+    private Sprite GetIdleSprite()
+    {
+        if (lastMovedBack && backSprite != null)
+        {
+            return backSprite;
+        }
+
+        return defaultSprite;
+    }
+
+    private void PlayCycle(Sprite[] frames, float frameRate)
+    {
+        if (frames.Length == 0)
+        {
+            return;
+        }
+
+        if (frames != activeCycle)
+        {
+            activeCycle = frames;
+            walkTimer = 0f;
+        }
+
+        walkTimer += Time.deltaTime * frameRate;
+        int frame = (int)walkTimer % frames.Length;
+        sr.sprite = frames[frame];
     }
 
     public void FreezePlayer()
@@ -115,29 +142,29 @@ public class PlayerMovement : MonoBehaviour
         canMove = false;
         rb.linearVelocity = Vector3.zero;
 
+        if (mgCameraViews.isInMinigameView)
+        {
+            if (cameraInput != null)
+            {
+                cameraInput.enabled = false;
+            }
+        }
+
         if (!isDead)
         {
-            sr.sprite = defaultSprite;
+            sr.sprite = GetIdleSprite();
         }
     }
 
     public void UnfreezePlayer()
     {
         canMove = true;
-    }
-    
-    private void PlayWalkCycle()
-    {
-        if (walkFrames.Length == 0)
+
+        if (cameraInput != null)
         {
-            return;
+            cameraInput.enabled = true;
         }
-
-        walkTimer += Time.deltaTime * walkFrameRate;
-        int frame = (int)walkTimer % walkFrames.Length;
-        sr.sprite = walkFrames[frame];
     }
-
     public void SetDead()
     {
         isDead = true;
@@ -147,7 +174,9 @@ public class PlayerMovement : MonoBehaviour
     public void SetAlive()
     {
         isDead = false;
+        lastMovedBack = false;
         walkTimer = 0f;
+        activeCycle = null;
         sr.sprite = defaultSprite;
     }
 }
