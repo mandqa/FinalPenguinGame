@@ -34,13 +34,13 @@ public class WhiteFadeIn : MonoBehaviour
 
     public void PlayAndLoad(string sceneName)
     {
+        fadeExitPanel.SetActive(true);
         StartCoroutine(FadeToWhiteThenLoad(sceneName));
     }
 
     private IEnumerator FadeToWhiteThenLoad(string sceneName)
     {
         FreezePlayerNow();
-        fadeExitPanel.SetActive(true);
         yield return Fade(0f, 1f);
 
         if (!string.IsNullOrEmpty(sceneName))
