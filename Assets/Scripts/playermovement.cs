@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
     
     [SerializeField] private CinemachineInputAxisController cameraInput;
     
-    [SerializeField] private MGCameraViews mgCameraViews;
+    [SerializeField] public MGCameraViews mgCameraViews;
     private float walkTimer = 0f;
     private bool isDead = false;
     private bool lastMovedBack = false;
@@ -144,10 +144,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (mgCameraViews.isInMinigameView)
         {
-            if (cameraInput != null)
-            {
-                cameraInput.enabled = false;
-            }
+            cameraInput.enabled = false;
         }
 
         if (!isDead)

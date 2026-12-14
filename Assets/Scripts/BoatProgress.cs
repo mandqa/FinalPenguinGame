@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BoatProgress : MonoBehaviour
@@ -17,6 +18,10 @@ public class BoatProgress : MonoBehaviour
     [SerializeField] private float fadeTime = 0.5f;
     [SerializeField] private float moveTime = 0.7f;
     [SerializeField] private float holdTime = 2f;
+
+    [SerializeField] WhiteFadeIn fadeIn;
+    [SerializeField] int partsToFinish = 3;
+    [SerializeField] string nextSceneName = "";
 
     public int partsObtained = 0;
 
@@ -80,6 +85,7 @@ public class BoatProgress : MonoBehaviour
     {
         animating = true;
         SetPieceAlphas(newIndex);
+        
 
         if (newIndex == 0)
         {
@@ -95,6 +101,13 @@ public class BoatProgress : MonoBehaviour
             yield return MoveBoat(bigAnchor);
         }
 
+        if (partsObtained >= partsToFinish)
+        {
+            allPartObtained.Invoke();
+            fadeIn.active = true;
+            LoadNextScene();
+        }
+
         yield return new WaitForSeconds(0.5f);
         yield return FadePiece(pieces[newIndex], dimAlpha, 1f);
         yield return new WaitForSeconds(holdTime);
@@ -108,6 +121,18 @@ public class BoatProgress : MonoBehaviour
         if (newIndex == pieces.Length - 1)
         {
             allPartObtained.Invoke();
+        }
+    }
+
+    private void LoadNextScene()
+    {
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
 
