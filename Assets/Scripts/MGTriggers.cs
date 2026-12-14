@@ -94,7 +94,7 @@ public class MGTriggers : MonoBehaviour
         }
         else if (thisMG == "Fish")
         {
-            InstructionText.text = "Click to Fish\n[Esc] to Exit";
+            InstructionText.text = "Hold down left mouse to Fish\n[Esc] to Exit";
         }
         if (thisMG == "Shave Ice")
         {

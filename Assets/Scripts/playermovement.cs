@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 using Unity.Cinemachine;
+using UnityEngine.Audio;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -35,6 +36,8 @@ public class PlayerMovement : MonoBehaviour
     private bool isDead = false;
     private bool lastMovedBack = false;
     private Sprite[] activeCycle;
+    
+    [SerializeField] AudioManager audioManager;
     
     
 
@@ -106,6 +109,11 @@ public class PlayerMovement : MonoBehaviour
         {
             lastMovedBack = false;
             PlayCycle(walkFrames, walkFrameRate);
+        }
+
+        if (pressingMove)
+        {
+           
         }
     }
 

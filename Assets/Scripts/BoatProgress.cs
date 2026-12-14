@@ -29,6 +29,8 @@ public class BoatProgress : MonoBehaviour
     private bool animating = false;
 
     bool avalancheHidden = false;
+    
+    [SerializeField] private float finalHoldTime = 1.5f;
 
     private void Start()
     {
@@ -85,7 +87,11 @@ public class BoatProgress : MonoBehaviour
     {
         animating = true;
         SetPieceAlphas(newIndex);
-        
+
+        if (partsObtained >= partsToFinish)
+        {
+            fadeIn.FreezePlayerNow();
+        }
 
         if (newIndex == 0)
         {
@@ -101,19 +107,24 @@ public class BoatProgress : MonoBehaviour
             yield return MoveBoat(bigAnchor);
         }
 
+        yield return new WaitForSeconds(0.5f);
+        yield return FadePiece(pieces[newIndex], dimAlpha, 1f);
+
         if (partsObtained >= partsToFinish)
         {
             allPartObtained.Invoke();
-            fadeIn.active = true;
-            LoadNextScene();
+            yield return new WaitForSeconds(finalHoldTime);
+            fadeIn.PlayAndLoad(nextSceneName);
+            yield break;
         }
 
-        yield return new WaitForSeconds(0.5f);
-        yield return FadePiece(pieces[newIndex], dimAlpha, 1f);
         yield return new WaitForSeconds(holdTime);
 
         StartCoroutine(FadeGroup(dimGroup, 1f, 0f));
         yield return MoveBoat(miniAnchor);
+
+        animating = false;
+        UpdateBoatVisibility();
 
         animating = false;
         UpdateBoatVisibility();
