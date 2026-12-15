@@ -30,6 +30,8 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
 
     int baseClicksToBreak;
     
+    [SerializeField] private float spawnSpread = 25f;
+    
     private void Awake()
     {
         baseScale = transform.localScale;
@@ -97,12 +99,18 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
         float killY = corners[0].y - 100f * scale;
 
         int count = Random.Range(minParticles, maxParticles + 1);
+        float startAngle = Random.Range(0f, 360f);
+
         for (int i = 0; i < count; i++)
         {
+            float angle = (startAngle + (360f / count) * i) * Mathf.Deg2Rad;
+            float distance = spawnSpread * Random.Range(0.6f, 1f);
+            Vector2 offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+
             IceParticle p = Instantiate(particlePrefab, particleParent);
             p.killY = killY;
 
-            p.GetComponent<RectTransform>().anchoredPosition = localPoint;
+            p.GetComponent<RectTransform>().anchoredPosition = localPoint + offset;
         }
     }
 

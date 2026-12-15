@@ -46,6 +46,8 @@ public class Dialogue : MonoBehaviour
 
     bool introPlaying = false;
     
+    [SerializeField] private NPCVoice voice;
+    
     // Update is called once per frame
     private void Update()
     {
@@ -131,8 +133,18 @@ public class Dialogue : MonoBehaviour
     
     private IEnumerator WriteLine()
     {
-        foreach (char c in currentDialogueLines[lineIndex])
+        string line = currentDialogueLines[lineIndex];
+
+        for (int i = 0; i < line.Length; i++)
         {
+            char c = line[i];
+            bool startsWord = !char.IsWhiteSpace(c) && (i == 0 || char.IsWhiteSpace(line[i - 1]));
+
+            if (startsWord && voice != null)
+            {
+                voice.PlayNext();
+            }
+
             DialogueText.text += c;
             yield return new WaitForSeconds(TypeSpeed);
         }
@@ -266,6 +278,8 @@ public class Dialogue : MonoBehaviour
 
     public void ResetDialogue()
     {
+        StopAllCoroutines();
+        
         spriteManager.setSprite(spriteManager.defaultSprite);
         if (firstdialogueFinished && !cleared)
         {

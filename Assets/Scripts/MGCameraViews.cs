@@ -76,7 +76,6 @@ public class MGCameraViews : MonoBehaviour
     {
         boatProgress.SetMiniVisible(false);
         objectiveUI.ShowObjectiveUI(false);
-        pm.FreezePlayer();
         activeTrigger = trigger;
         activeMG = trigger.thisMG;
 
@@ -99,6 +98,7 @@ public class MGCameraViews : MonoBehaviour
         }
 
         isInMinigameView = true;
+        pm.FreezePlayer();
 
     }
     public void AbortMinigame()

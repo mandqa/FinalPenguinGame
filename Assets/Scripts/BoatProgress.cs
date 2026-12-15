@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BoatProgress : MonoBehaviour
@@ -18,12 +19,18 @@ public class BoatProgress : MonoBehaviour
     [SerializeField] private float moveTime = 0.7f;
     [SerializeField] private float holdTime = 2f;
 
+    [SerializeField] WhiteFadeIn fadeIn;
+    [SerializeField] int partsToFinish = 3;
+    [SerializeField] string nextSceneName = "";
+
     public int partsObtained = 0;
 
     private bool hudAllowed = true;
     private bool animating = false;
 
     bool avalancheHidden = false;
+    
+    [SerializeField] private float finalHoldTime = 1.5f;
 
     private void Start()
     {
@@ -81,6 +88,11 @@ public class BoatProgress : MonoBehaviour
         animating = true;
         SetPieceAlphas(newIndex);
 
+        if (partsObtained >= partsToFinish)
+        {
+            fadeIn.FreezePlayerNow();
+        }
+
         if (newIndex == 0)
         {
             boat.position = bigAnchor.position;
@@ -97,6 +109,15 @@ public class BoatProgress : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
         yield return FadePiece(pieces[newIndex], dimAlpha, 1f);
+
+        if (partsObtained >= partsToFinish)
+        {
+            allPartObtained.Invoke();
+            yield return new WaitForSeconds(finalHoldTime);
+            fadeIn.PlayAndLoad(nextSceneName);
+            yield break;
+        }
+
         yield return new WaitForSeconds(holdTime);
 
         StartCoroutine(FadeGroup(dimGroup, 1f, 0f));
@@ -105,9 +126,24 @@ public class BoatProgress : MonoBehaviour
         animating = false;
         UpdateBoatVisibility();
 
+        animating = false;
+        UpdateBoatVisibility();
+
         if (newIndex == pieces.Length - 1)
         {
             allPartObtained.Invoke();
+        }
+    }
+
+    private void LoadNextScene()
+    {
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
 
