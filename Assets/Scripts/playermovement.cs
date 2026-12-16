@@ -38,7 +38,8 @@ public class PlayerMovement : MonoBehaviour
     private Sprite[] activeCycle;
     
     [SerializeField] AudioManager audioManager;
-    
+
+    int sprintSoundCount = 0;
     
 
     public bool CanMove => canMove;
@@ -91,29 +92,40 @@ public class PlayerMovement : MonoBehaviour
 
         if (!pressingMove)
         {
+            sprintSoundCount = 0;
             walkTimer = 0f;
             activeCycle = null;
             sr.sprite = GetIdleSprite();
         }
         else if (isSprinting && sprintFrames.Length > 0)
         {
+            sprintSoundCount++;
+            if (sprintSoundCount == 1)
+            {
+                audioManager.audioSource.PlayOneShot(audioManager.sprintingSound);
+            }
             lastMovedBack = false;
             PlayCycle(sprintFrames, sprintFrameRate);
         }
         else if (rawZ < -0.1f && backWalkFrames.Length > 0)
         {
+            sprintSoundCount = 0;
             lastMovedBack = true;
             PlayCycle(backWalkFrames, walkFrameRate);
         }
         else
         {
+            sprintSoundCount = 0;
             lastMovedBack = false;
             PlayCycle(walkFrames, walkFrameRate);
         }
 
         if (pressingMove)
         {
-           
+            if (!audioManager.audioSource.isPlaying)
+            {
+                audioManager.audioSource.PlayOneShot(audioManager.walkingSound);
+            }
         }
     }
 
