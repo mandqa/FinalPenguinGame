@@ -28,8 +28,6 @@ public class PointerController : MonoBehaviour
     
     public bool endBush = false;
 
-    public TMP_Text comboText;
-
     float startMoveSpeed;
     
     [SerializeField] private BerrySpawner berrySpawner;
@@ -41,7 +39,7 @@ public class PointerController : MonoBehaviour
         pointerTransform = GetComponent<RectTransform>();
         targetPosition = pointB.position;
         comboCounter = 0;
-        comboText.text = "Combo: " + comboCounter + "!";
+        
 
     }
 
@@ -81,7 +79,6 @@ public class PointerController : MonoBehaviour
                 CheckSuccess();
             }
             
-            comboText.text = "Combo: " + comboCounter + "!";
         }
     }
 
