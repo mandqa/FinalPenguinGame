@@ -60,6 +60,8 @@ public class BerrySpawner : MonoBehaviour
         {
             berryTransform.SetParent(maskContainer, true);
             berryBody.simulated = true;
+
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.berryCupSound);
         }
         else
         {

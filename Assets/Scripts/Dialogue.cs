@@ -7,9 +7,11 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private GameObject InteractPrompt;
     [SerializeField] private GameObject DialogueBox;
     [SerializeField] private TMP_Text DialogueText;
+	[SerializeField] private TMP_Text SpeakerName;
     [SerializeField] private GameObject NextLinePrompt;
     [SerializeField] private string[] DialogueLines;
     [SerializeField] private string[] RepeatDialogueLines;
+	[SerializeField] private string CharacterName;
     [SerializeField] private float TypeSpeed = 0.0f;
 
     [SerializeField] private PlayerMovement playerMovement;
@@ -81,6 +83,7 @@ public class Dialogue : MonoBehaviour
         playerMovement.FreezePlayer();
         
         DialogueText.text = "";
+		SpeakerName.text = CharacterName;
         NextLinePrompt.SetActive(false);
         DialogueBox.SetActive(true);
         boatProgress.SetMiniVisible(false);
@@ -134,7 +137,6 @@ public class Dialogue : MonoBehaviour
     private IEnumerator WriteLine()
     {
         string line = currentDialogueLines[lineIndex];
-
         for (int i = 0; i < line.Length; i++)
         {
             char c = line[i];

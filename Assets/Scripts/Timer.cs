@@ -39,6 +39,7 @@ public class Timer : MonoBehaviour
     
     [SerializeField] RecipeUI recipeUI;
     [SerializeField] private BoatProgress boatProgress;
+	[SerializeField] private AudioSource avalancheSound;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -148,6 +149,11 @@ public class Timer : MonoBehaviour
     private IEnumerator AvalancheSequence()
     {
         recipeUI.HideRecipe();
+
+		if(avalancheSound != null)
+		{
+			avalancheSound.Play();
+		}
         
         playerMovement.FreezePlayer();
         playerMovement.SetDead();

@@ -71,6 +71,7 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
         if (clicks >= clicksToBreak)
         {
             canClick = false;
+			AudioManager.Instance.PlaySFX(AudioManager.Instance.iceShavingSound);
 
             if (regrowAfterBreak)
             {
@@ -90,6 +91,7 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
 
     private void SpawnParticles(PointerEventData eventData)
     {
+		AudioManager.Instance.PlaySFX(AudioManager.Instance.iceShavingSound);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(particleParent, eventData.position, eventData.pressEventCamera, out Vector2 localPoint);
 
         float scale = particleParent.lossyScale.x;
@@ -140,6 +142,7 @@ public class IceCube : MonoBehaviour, IPointerDownHandler
 
     private IEnumerator BreakAndEnd()
     {
+
         yield return ScaleTo(0f, shrinkDuration);
         yield return new WaitForSeconds(endDelay);
 
