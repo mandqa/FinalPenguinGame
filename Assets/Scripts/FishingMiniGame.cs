@@ -127,10 +127,12 @@ public class FishingMiniGame : MonoBehaviour
     {
         if (Mouse.current.leftButton.isPressed)
         {
+            AudioManager.Instance.SetFishingReel(true);
             hookPullVelocity += hookPullPower *Time.deltaTime;
         }
         else
         {
+            AudioManager.Instance.SetFishingReel(false);
             hookPullVelocity -= hookGravityPower * Time.deltaTime;
         }
         

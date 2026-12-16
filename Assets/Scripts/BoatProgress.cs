@@ -57,6 +57,7 @@ public class BoatProgress : MonoBehaviour
 
         int newIndex = partsObtained;
         partsObtained++;
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.boatProgressSound);
         StartCoroutine(ShowPopup(newIndex));
     }
 

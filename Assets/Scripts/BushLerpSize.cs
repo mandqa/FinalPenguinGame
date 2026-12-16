@@ -31,6 +31,7 @@ public class BushLerpSize : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.bushShakeSound);
             float sizeMultiplier = GetCurrentMultiplier();
             startScale = transform.localScale; 
             biggestScale = originalScale * sizeMultiplier;
