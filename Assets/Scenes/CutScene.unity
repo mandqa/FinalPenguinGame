@@ -371,6 +371,7 @@ GameObject:
   - component: {fileID: 979791704}
   - component: {fileID: 979791703}
   - component: {fileID: 979791702}
+  - component: {fileID: 979791706}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -387,14 +388,14 @@ RectTransform:
   m_GameObject: {fileID: 979791700}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.55, y: 3.08, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1168886577}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 357.2683, y: 188.77487}
+  m_AnchoredPosition: {x: 334, y: -186}
   m_SizeDelta: {x: 60.787, y: 50.05}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &979791702
@@ -485,7 +486,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1329285886, guid: fee16aba61f2e44399c591a0d5c2b4da, type: 3}
+  m_Sprite: {fileID: 5517387697535444256, guid: a997be92091ff49bf91aafaa98145df2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -503,6 +504,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 979791700}
   m_CullTransparentMesh: 1
+--- !u!114 &979791706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979791700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e93b398d2e5f4ff68c4a4f586615e54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverEffectMenu
+  hoverScale: 1.1
+  hoverRotation: 1
+  smoothSpeed: 12
+  normalAlpha: 1
+  hoverAlpha: 1
+  fadeSpeed: 8
+  hoverSound: {fileID: 8300000, guid: 2d2cdf1332cdb4dfb902768979decb51, type: 3}
+  hoverVolume: 0.5
 --- !u!1 &1168886573
 GameObject:
   m_ObjectHideFlags: 0
