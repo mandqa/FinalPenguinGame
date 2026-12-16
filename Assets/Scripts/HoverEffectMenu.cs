@@ -26,6 +26,10 @@ public class HoverEffectMenu : MonoBehaviour, IPointerEnterHandler, IPointerExit
     
     private CanvasGroup canvasGroup;
     private float targetAlpha;
+
+	//hover sound effect
+	public AudioClip hoverSound;
+	public float hoverVolume = 0.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -63,6 +67,11 @@ public class HoverEffectMenu : MonoBehaviour, IPointerEnterHandler, IPointerExit
         
         //fade when hovered
         targetAlpha = hoverAlpha;
+
+		//play hover sound
+		if(MainMenuAudioManager.Instance != null){
+		MainMenuAudioManager.Instance.PlayHoverSound(hoverSound,hoverVolume);
+		}
     }
 
     public void OnPointerExit(PointerEventData eventData)
