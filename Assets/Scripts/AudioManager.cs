@@ -20,6 +20,10 @@ public class AudioManager : MonoBehaviour
     public AudioClip bushShakeSound;
     public AudioClip berryCupSound;
     public AudioClip boatProgressSound;
+
+    public AudioClip walkingSound;
+    public AudioClip sprintingSound;
+    
     private void Awake()
     {
         Instance = this;
