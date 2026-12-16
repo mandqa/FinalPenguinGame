@@ -3,7 +3,6 @@ using TMPro;
 
 public class RecipeUI : MonoBehaviour
 {
-    
     [SerializeField] RecipeManager ratRecipe;
     [SerializeField] RecipeManager sealRecipe;
     [SerializeField] RecipeManager bearRecipe;
@@ -11,28 +10,30 @@ public class RecipeUI : MonoBehaviour
     private RecipeManager currentRecipe;
 
     [SerializeField] BoatProgress bp;
-    
-    public TMP_Text requirementText;
-    public TMP_Text forNPCText;
-    public TMP_Text detailText;
-    
+
+    public TMP_Text fishRequirementText;
+    public TMP_Text sweetRequirementText;
+    public TMP_Text IceRequirementText;
+
     [SerializeField] public GameObject RecipeWindow;
     [SerializeField] public GameObject RecipeButton;
-    
+
     [SerializeField] ObjectiveUI objectiveUI;
     [SerializeField] MGCameraViews mgCameraViews;
+
+    [SerializeField] public GameObject ratImages;
+    [SerializeField] public GameObject sealImages;
+    [SerializeField] public GameObject bearImages;
 
     Dialogue pendingNPC;
 
     public bool windowOpen = false;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private bool windowWasOpen = false;
+
     void Start()
     {
         currentRecipe = ratRecipe;
-        requirementText.text = "Fishiness > "+currentRecipe.requiredFishiness+"%\n" +
-                               "Sugar Content > "+currentRecipe.requiredSweetness+"%\n"+
-                               "Ice Content > "+currentRecipe.requiredIce+"%";
+        RefreshRecipe();
     }
 
     public void dialogueSetup(Dialogue npc)
@@ -46,69 +47,74 @@ public class RecipeUI : MonoBehaviour
         {
             return;
         }
+
         Dialogue npc = pendingNPC;
         pendingNPC = null;
         npc.BeginAttempt();
     }
-    
+
     void Update()
     {
         windowOpen = RecipeWindow.activeInHierarchy;
         checkRecipeHolder();
-        writeRecipe();
 
-        if (windowOpen)
+        if (windowOpen != windowWasOpen)
         {
-            objectiveUI.ShowObjectiveUI(false);
-        }
-        else if(!windowOpen && !mgCameraViews.isInMinigameView)
-        {
-            objectiveUI.ShowObjectiveUI(true);
+            windowWasOpen = windowOpen;
+
+            if (windowOpen)
+            {
+                objectiveUI.ShowObjectiveUI(false);
+            }
+            else if (!mgCameraViews.isInMinigameView)
+            {
+                objectiveUI.ShowObjectiveUI(true);
+            }
         }
     }
 
     void checkRecipeHolder()
     {
-        if (bp.partsObtained == 0)
+        RecipeManager target = ratRecipe;
+
+        if (bp.partsObtained == 1)
         {
-            currentRecipe = ratRecipe;
-            forNPCText.text = "An Icy Treat";
-            detailText.text = "Go shave off some ice!!!";
+            target = sealRecipe;
         }
-        else if (bp.partsObtained == 1)
+        else if (bp.partsObtained >= 2)
         {
-            currentRecipe = sealRecipe;
-            forNPCText.text = "A Fishy Treat";
-            detailText.text = "Try going fishing!!!";
+            target = bearRecipe;
         }
-        else if (bp.partsObtained == 2)
+
+        if (target != currentRecipe)
         {
-            currentRecipe = bearRecipe;
-            forNPCText.text = "A Filling Treat";
-            detailText.text = "Seems like there's a berry bush...";
+            currentRecipe = target;
+            RefreshRecipe();
         }
     }
 
-    void writeRecipe()
+    void RefreshRecipe()
     {
-        string text = "";
+        SetRequirement(fishRequirementText, "Fulfill Fishiness", currentRecipe.requiredFishiness);
+        SetRequirement(sweetRequirementText, "Fulfill Sugar Content", currentRecipe.requiredSweetness);
+        SetRequirement(IceRequirementText, "Fulfill Ice Content", currentRecipe.requiredIce);
 
-        if (currentRecipe.requiredFishiness > 0)
+        ratImages.SetActive(currentRecipe == ratRecipe);
+        sealImages.SetActive(currentRecipe == sealRecipe);
+        bearImages.SetActive(currentRecipe == bearRecipe);
+    }
+
+    void SetRequirement(TMP_Text label, string title, float required)
+    {
+        if (required > 0)
         {
-            text += "Fulfill Fishiness > " + currentRecipe.requiredFishiness + "%\n";
+            label.gameObject.SetActive(true);
+            label.text = title + " > " + required+"%";
         }
-
-        if (currentRecipe.requiredSweetness > 0)
+        else
         {
-            text += "Fulfill Sugar Content > " + currentRecipe.requiredSweetness + "%\n";
+            label.gameObject.SetActive(false);
         }
-
-        if (currentRecipe.requiredIce > 0)
-        {
-            text += "Fulfill Ice Content > " + currentRecipe.requiredIce + "%";
-        }
-
-        requirementText.text = text;
     }
 
     public void HideRecipe()

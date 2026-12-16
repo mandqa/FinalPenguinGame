@@ -5,6 +5,7 @@ public class ObjectiveUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text objectiveText;
     [SerializeField] private string startObjective = "Talk to the rat";
+    [SerializeField] private GameObject textBG;
     
     private RecipeManager readingRecipe;
 
@@ -45,10 +46,12 @@ public class ObjectiveUI : MonoBehaviour
         if (visible)
         {
             objectiveText.gameObject.SetActive(true);
+            textBG.SetActive(true);
         }
         else
         {
             objectiveText.gameObject.SetActive(false);
+            textBG.SetActive(false);
         }
     }
 }
