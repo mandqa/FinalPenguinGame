@@ -258,6 +258,7 @@ GameObject:
   - component: {fileID: 908505868}
   - component: {fileID: 908505871}
   - component: {fileID: 908505870}
+  - component: {fileID: 908505872}
   m_Layer: 0
   m_Name: VideoPlayer
   m_TagString: Untagged
@@ -283,7 +284,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
@@ -358,6 +359,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 908505867}
   m_CullTransparentMesh: 1
+--- !u!114 &908505872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908505867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a559bca019c0948939bc0d03fac544d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VideoURL
+  fileName: PenguinPanel.mp4
 --- !u!1 &979791700
 GameObject:
   m_ObjectHideFlags: 0
